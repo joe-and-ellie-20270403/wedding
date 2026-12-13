@@ -12,7 +12,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Noto+Serif+TC:wght@400;500;700&family=Pinyon+Script&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cactus+Classical+Serif&family=Noto+Serif+TC:wght@400;500&family=Great+Vibes&family=Libre+Baskerville:wght@400;700&display=swap" rel="stylesheet">
 <style>
 /* Layout: 珍珠流光。象牙白到暖灰的柔光漸層，上面有一道緩慢掃過的光澤；英文標題用手寫花體，中文用襯線體，深可可色文字，拱形婚紗照。 */
 :root{
@@ -25,15 +25,15 @@
   --muted:#85685d;
   --line:#e2d7ce;
   --blush:#f4e8e4;
-  --serif:"Noto Serif TC","Songti TC","PMingLiU",serif;
-  --latin:"Cormorant Garamond","Noto Serif TC",Georgia,serif;
-  --script:"Pinyon Script","Snell Roundhand","Apple Chancery",cursive;
+  --serif:"Cactus Classical Serif","Noto Serif TC","Songti TC","PMingLiU",serif;
+  --latin:"Libre Baskerville","Cactus Classical Serif","Noto Serif TC",Georgia,serif;
+  --script:"Great Vibes","Snell Roundhand","Apple Chancery",cursive;
   color-scheme:light;
 }
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--paper);color:var(--text);font-family:var(--serif);font-size:16px;line-height:1.9;-webkit-font-smoothing:antialiased}
+body{font-synthesis:none;margin:0;background:var(--paper);color:var(--text);font-family:var(--serif);font-size:16px;line-height:1.9;-webkit-font-smoothing:antialiased}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--paper);z-index:60}
 img{max-width:100%;display:block}
 a{color:var(--accent)}
@@ -257,7 +257,7 @@ input[type=text]:focus,input[type=tel]:focus{outline:2px solid var(--accent);out
 .confetti{position:fixed;left:0;top:0;width:100%;height:0;z-index:60;pointer-events:none}
 .confetti i{position:absolute;top:0;width:9px;height:14px;border-radius:2px;opacity:0;animation:fall var(--d) cubic-bezier(.2,.6,.4,1) forwards}
 @keyframes fall{0%{opacity:1;transform:translate3d(0,0,0) rotate(0)}100%{opacity:0;transform:translate3d(var(--x),105vh,0) rotate(var(--r))}}
-@media (max-width:400px){.tile>span{padding:.8rem .4rem}.tile .tt{font-size:.9rem}}
+@media (max-width:480px){.tile>span{padding:.8rem .4rem}.tile .tt{font-size:.9rem}.tile.big .tt{font-size:.88rem}}
 @media (prefers-reduced-motion:reduce){.confetti{display:none}.submit .btn::after{animation:none;display:none}.tile input:checked+span{transform:none}}
 
 /* upload */
@@ -374,7 +374,7 @@ footer .latin{font-family:var(--latin);font-feature-settings:"onum";font-size:1.
 <section id="rsvp" class="pearl still">
   <div class="wrap narrow">
     <div class="sec-title"><span class="script">Will you join us</span><h2>出席回覆 (RSVP)</h2></div>
-    <p style="text-align:center;margin:-8px 0 2rem;color:var(--muted)">幸福邀請已送達｜只要 1 分鐘，領取您的專屬入場券</p>
+    <p style="text-align:center;margin:-8px 0 2rem;color:var(--muted);text-wrap:balance">幸福邀請已送達<br class="m-br">只要 1 分鐘，領取您的專屬入場券</p>
 
     <div class="prog" aria-hidden="true"><span class="lab">報到進度</span><span class="bar"><i id="progBar"></i></span><span class="num" id="progNum">0/4</span></div>
 
@@ -392,7 +392,7 @@ footer .latin{font-family:var(--latin);font-feature-settings:"onum";font-size:1.
       <fieldset class="field card">
         <legend><span class="q"><b>3</b><span>2027 年 4 月 3 日，一起來玩嗎？ <span class="req">*</span></span></span></legend>
         <div class="tiles">
-          <label class="tile big"><input type="radio" name="attend" value="會出席" data-say="太好了！已經幫您把位子暖好，4/3 準時報到！"><span><span class="ic">🎉</span><span class="tt">必須的！<br>玩起來，準時報到！</span></span></label>
+          <label class="tile big"><input type="radio" name="attend" value="會出席" data-say="太好了！已經幫您把位子暖好，4/3 準時報到！"><span><span class="ic">🎉</span><span class="tt">必須的！玩起來，準時報到！</span></span></label>
           <label class="tile big"><input type="radio" name="attend" value="很遺憾無法出席" data-say="好可惜，但您的祝福我們收下了，謝謝您！"><span><span class="ic">🕊️</span><span class="tt">人在江湖身不由己，只能隔空送祝福！</span></span></label>
         </div>
         <p class="react" id="r-attend" hidden></p>
