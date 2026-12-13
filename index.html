@@ -260,6 +260,13 @@ input[type=text]:focus,input[type=tel]:focus{outline:2px solid var(--accent);out
 @media (max-width:480px){.tile>span{padding:.8rem .4rem}.tile .tt{font-size:.9rem}.tile.big .tt{font-size:.88rem}}
 @media (prefers-reduced-motion:reduce){.confetti{display:none}.submit .btn::after{animation:none;display:none}.tile input:checked+span{transform:none}}
 
+textarea{width:100%;font:inherit;color:var(--text);background:rgba(255,255,255,.78);border:1px solid var(--line);border-radius:10px;padding:.75rem 1rem;resize:vertical;min-height:5.6rem;line-height:1.8}
+textarea:focus{outline:2px solid var(--accent);outline-offset:0;border-color:var(--accent)}
+.sub-field{margin-top:1rem}
+.sub-field>label{display:block;margin-bottom:.4rem;color:var(--ink);font-weight:500}
+#cardMore{animation:rise .35s ease}
+#cardMore[hidden]{display:none}
+
 /* upload */
 .drop{display:block;border:1.5px dashed var(--champ);border-radius:18px;background:rgba(255,255,255,.7);padding:2.4rem 1rem;text-align:center;cursor:pointer;transition:background .2s}
 .drop:hover,.drop.over{background:var(--blush)}
@@ -442,6 +449,32 @@ footer .latin{font-family:var(--latin);font-feature-settings:"onum";font-size:1.
         </div>
       </div>
 
+      <fieldset class="field card">
+        <legend><span class="q"><b>8</b><span>🎁 幸福快遞！喜帖要送到哪裡開箱呢？ <span class="req">*</span></span></span></legend>
+        <div class="tiles">
+          <label class="tile"><input type="radio" name="card" value="實體喜帖"><span><span class="ic">💌</span><span class="tt">請給我實體喜帖</span></span></label>
+          <label class="tile"><input type="radio" name="card" value="電子喜帖"><span><span class="ic">📱</span><span class="tt">我有電子喜帖就夠嗨了</span></span></label>
+        </div>
+        <p class="err" id="e-card" hidden></p>
+        <div id="cardMore" hidden>
+          <div class="sub-field">
+            <label for="recipient">收件人 <span class="req">*</span></label>
+            <input id="recipient" name="recipient" type="text" autocomplete="name" placeholder="喜帖上要寫的收件人">
+            <p class="err" id="e-recipient" hidden></p>
+          </div>
+          <div class="sub-field">
+            <label for="address">寄送地址 <span class="req">*</span></label>
+            <input id="address" name="address" type="text" autocomplete="street-address" placeholder="例如：台南市安平區州平路289號">
+            <p class="err" id="e-address" hidden></p>
+          </div>
+        </div>
+      </fieldset>
+
+      <div class="field card">
+        <div class="q"><b>9</b><label for="wish">✨ 派對許願池：當天想跟我們玩什麼？有沒有什麼話想對我們說？<span class="hint">自由選填～大家盡情許願，我們盡力滿足！</span></label></div>
+        <textarea id="wish" name="wish" rows="3" maxlength="190" placeholder="想玩的遊戲、想點的歌、想說的悄悄話都可以寫在這裡"></textarea>
+      </div>
+
       <div class="submit">
         <button class="btn" type="submit" id="submitBtn">送出回覆</button>
         <p class="err" id="e-submit" hidden></p>
@@ -531,9 +564,14 @@ document.querySelectorAll(".stepper").forEach(st=>{
 
 /* ===== 出席與否切換細節 ===== */
 const more = $("#attendMore");
+function renumber(){ let n=0; document.querySelectorAll("#rsvpForm .q b").forEach(b=>{ if(b.offsetParent!==null) b.textContent=++n; }); }
 document.querySelectorAll('input[name="attend"]').forEach(r=>r.addEventListener("change",()=>{
-  more.hidden = r.value !== "會出席";
+  more.hidden = r.value !== "會出席"; renumber();
 }));
+document.querySelectorAll('input[name="card"]').forEach(r=>r.addEventListener("change",()=>{
+  $("#cardMore").hidden = r.value !== "實體喜帖"; setErr("e-card","");
+}));
+renumber();
 
 
 /* ===== 活潑互動：進度、回應、計數說明、撒花 ===== */
@@ -543,7 +581,7 @@ function progress(){
   $("#progBar").style.width=(n*25)+"%"; $("#progNum").textContent=n+"/4";
   $(".prog .lab").textContent = n===4 ? "全部填好，送出吧！" : "報到進度";
 }
-form.addEventListener("input",progress);
+form.addEventListener("input",e=>{progress(); const id=e.target.id; if(id==="recipient"||id==="address"){ if(e.target.value.trim()) setErr("e-"+id,""); }});
 form.addEventListener("change",e=>{
   progress();
   const t=e.target;
@@ -588,14 +626,20 @@ $("#rsvpForm").addEventListener("submit", async e=>{
   setErr("e-phone", phone?"":"請留下聯絡電話");
   setErr("e-attend", attend?"":"請選擇是否出席");
   setErr("e-zone", zone?"":"請選擇您是哪一區的嘉賓");
-  if(!name||!phone||!attend||!zone){ const f=document.querySelector(".err:not([hidden])"); f&&f.scrollIntoView({block:"center",behavior:"smooth"}); return; }
+  const card=(document.querySelector('input[name="card"]:checked')||{}).value;
+  const recipient=$("#recipient").value.trim(), address=$("#address").value.trim();
+  const physical = card==="實體喜帖";
+  setErr("e-card", card?"":"請選擇喜帖要怎麼收");
+  setErr("e-recipient", physical&&!recipient?"請填寫收件人":"");
+  setErr("e-address", physical&&!address?"請填寫寄送地址":"");
+  if(!name||!phone||!attend||!zone||!card||(physical&&(!recipient||!address))){ const f=document.querySelector(".err:not([hidden])"); f&&f.scrollIntoView({block:"center",behavior:"smooth"}); return; }
 
   const going = attend === "會出席";
   const kids = going ? document.querySelector('input[name="kids"]:checked').value.split("|") : ["0",""];
   const party = going ? +$("#party").textContent : 0;
   let veg = going ? +$("#veg").textContent : 0;
   if (veg > party) veg = party;
-  const payload = {action:"rsvp", name, phone, attend, zone, party, chairs:+kids[0], kids:kids[1], veg};
+  const payload = {action:"rsvp", name, phone, attend, zone, party, chairs:+kids[0], kids:kids[1], veg, card, recipient:physical?recipient:"", address:physical?address:"", wish:$("#wish").value.trim()};
 
   const btn=$("#submitBtn"); btn.disabled=true; btn.textContent="送出中…"; setErr("e-submit","");
   try{
@@ -611,7 +655,7 @@ $("#rsvpForm").addEventListener("submit", async e=>{
     $("#tkScript").textContent = going ? "Admit One" : "With Love";
     const zl=(document.querySelector('input[name="zone"]:checked').parentElement.querySelector(".tt")||{}).textContent||zone;
     const esc=t=>String(t).replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
-    $("#tkList").innerHTML = '<dt>嘉賓</dt><dd>'+esc(name)+'</dd><dt>區域</dt><dd>'+esc(zl)+'</dd>' + (going ? '<dt>人數</dt><dd>'+party+' 位</dd><dt>日期</dt><dd>2027.04.03（六）12:00</dd><dt>地點</dt><dd>台南大員皇冠假日酒店 2F</dd>' : '');
+    $("#tkList").innerHTML = '<dt>嘉賓</dt><dd>'+esc(name)+'</dd><dt>區域</dt><dd>'+esc(zl)+'</dd>' + (physical ? '<dt>喜帖</dt><dd>實體喜帖將寄給 '+esc(recipient)+'</dd>' : '') + (going ? '<dt>人數</dt><dd>'+party+' 位</dd><dt>日期</dt><dd>2027.04.03（六）12:00</dd><dt>地點</dt><dd>台南大員皇冠假日酒店 2F</dd>' : '');
     $("#doneMsg").textContent = going ? "若人數或餐點有變動，請直接再填寫一次，我們會以最新的回覆為準。" : "雖然很可惜無法與您同樂，我們都收到您的心意了。";
     if(going) confetti();
     $("#rsvpDone").hidden=false; $("#rsvpDone").scrollIntoView({block:"center",behavior:"smooth"});
