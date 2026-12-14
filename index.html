@@ -143,21 +143,18 @@ a{color:var(--accent)}
 .finale-bg img{width:100%;height:100%;object-fit:cover;object-position:center 58%;filter:brightness(.62) saturate(.7) contrast(.95);transform:scale(1.0);transition:filter 3.6s ease,transform 14s ease-out}
 .finale-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(60,34,28,0) 45%,rgba(74,46,41,.42) 88%)}
 .finale.in .finale-bg img{filter:brightness(1.02) saturate(1.02) contrast(1);transform:scale(1.08)}
-.finale-text{position:relative;text-align:center;color:#fbf1ea;text-shadow:0 1px 3px rgba(60,36,28,.35),0 2px 18px rgba(60,36,28,.55);padding:0 20px clamp(120px,16vh,170px);opacity:0;transform:translateY(18px);transition:opacity 1.6s ease 1.8s,transform 1.6s ease 1.8s}
-.finale.in .finale-text{opacity:1;transform:none}
-.finale-text::before{content:"";position:absolute;inset:-40px -30px;z-index:-1;background:radial-gradient(closest-side,rgba(92,58,48,.34),transparent);pointer-events:none}
-.finale-text .orn{display:block;width:44px;height:1px;background:#e3c9b6;margin:0 auto 1.5rem}
-.finale-text p{margin:0;font-size:clamp(1.15rem,3.2vw,1.6rem);line-height:2.2;letter-spacing:.14em;text-wrap:balance}
-.finale-bg .bgblur{display:none}
-@media (min-width:760px){
-.finale{align-items:center;justify-content:flex-end;background:radial-gradient(34% 46% at 40% 38%,rgba(250,214,160,.45),transparent 74%),radial-gradient(30% 40% at 76% 48%,rgba(240,208,170,.22),transparent 75%),linear-gradient(180deg,#f3ebe3 0%,#e6d6c8 14%,#d6bca6 30%,#bd9c84 50%,#aa846c 64%,#b8967f 82%,#e8dcd1 94%,#f3ebe3 100%)}
-.finale-bg .bgblur{display:none}
-.finale-bg .bgmain{position:absolute;top:0;bottom:0;left:max(3%,calc(50% - 600px));height:100%;width:auto;aspect-ratio:2/3;object-fit:cover;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 14%,#000 78%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 14%,#000 78%,transparent 100%)}
-.finale-bg::after{background:none}
-.finale-text{padding:0;width:min(42%,500px);margin-right:max(5%,calc(50% - 600px))}
-}
-}
-@media (prefers-reduced-motion:reduce){.finale-bg img{filter:none;transform:none;transition:none}.finale-text{opacity:1;transform:none;transition:none}}
+.finale-text{position:relative;text-align:center;color:#fbf1ea;text-shadow:0 1px 3px rgba(60,36,28,.35),0 2px 18px rgba(60,36,28,.55);padding:0 20px clamp(120px,16vh,170px)}
+.finale-text::before{content:"";position:absolute;inset:-40px -30px;z-index:-1;background:radial-gradient(closest-side,rgba(92,58,48,.34),transparent);pointer-events:none;opacity:0;transition:opacity 2.4s ease 1s}
+.finale.in .finale-text::before{opacity:1}
+.finale-text .orn{display:block;width:44px;height:1px;background:#e3c9b6;margin:0 auto 1.5rem;opacity:0;transition:opacity 1.2s ease .8s}
+.finale.in .finale-text .orn{opacity:1}
+.finale-text p{margin:0;font-size:clamp(1.15rem,3.2vw,1.6rem);line-height:2.2;letter-spacing:.14em}
+.finale-text .fl{display:block;opacity:0;transform:translateY(14px);transition:opacity 1.5s ease,transform 1.5s ease;text-wrap:balance}
+.finale-text .fl:nth-child(1){transition-delay:1.3s}
+.finale-text .fl:nth-child(2){transition-delay:2.4s}
+.finale-text .fl:nth-child(3){transition-delay:3.5s}
+.finale.in .finale-text .fl{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.finale-bg img{filter:none;transform:none;transition:none}.finale-text .fl,.finale-text .orn,.finale-text::before{opacity:1;transform:none;transition:none}}
 
 /* countdown */
 .count{background:linear-gradient(100deg,#6b4640,#8f625c 50%,#6b4640);color:#f6ece6;text-align:center;padding-block:1.15rem}
@@ -405,7 +402,7 @@ footer .latin{font-family:var(--latin);font-feature-settings:"onum";font-size:1.
   <div class="finale-bg"><img class="bgblur" src="sunset_arch.jpg?v=2" alt="" aria-hidden="true" width="1000" height="1500"><img class="bgmain" src="sunset_arch.jpg?v=2" alt="夕陽海邊，宥樵抱起宜穎，兩人相視而笑" width="1000" height="1500" loading="lazy"></div>
   <div class="finale-text">
     <span class="orn" aria-hidden="true"></span>
-    <p>期待這一天，<br>有笑聲、有擁抱、有照片，<br>也有最重要的您。</p>
+    <p><span class="fl">期待這一天，</span><span class="fl">有笑聲、有擁抱、有照片，</span><span class="fl">也有最重要的您。</span></p>
   </div>
   <div class="petals" data-n="4" aria-hidden="true"></div>
 </section>
