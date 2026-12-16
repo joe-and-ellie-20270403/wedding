@@ -229,6 +229,13 @@ input[type=text]:focus,input[type=tel]:focus{outline:2px solid var(--accent);out
 
 
 /* ===== 活潑版表單 ===== */
+.due-wrap{text-align:center;margin:0 0 2rem}
+.due{display:inline-flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.35rem .7rem;margin:0;padding:.55rem 1.2rem;border-radius:999px;background:rgba(255,255,255,.72);border:1px dashed var(--champ);box-shadow:0 6px 18px rgba(74,46,41,.07);color:var(--text);font-size:.98rem;letter-spacing:.06em}
+.due b{color:var(--accent);font-weight:400}
+.due-cd{font-size:.86rem;color:#fff;background:linear-gradient(90deg,var(--champ),var(--accent));padding:.12rem .7rem;border-radius:999px;letter-spacing:.08em}
+.due-cd:empty{display:none}
+.due.late{border-style:solid;border-color:var(--line)}
+.due.late .due-cd{background:var(--muted)}
 .prog{position:sticky;top:64px;z-index:5;margin:0 0 1.6rem;padding:.6rem 1rem;border-radius:999px;background:rgba(250,247,243,.92);backdrop-filter:blur(8px);border:1px solid var(--line);display:flex;align-items:center;gap:.9rem;box-shadow:0 6px 18px rgba(74,46,41,.08)}
 .prog .lab{font-size:.85rem;letter-spacing:.12em;color:var(--muted);white-space:nowrap}
 .prog .bar{flex:1;height:8px;border-radius:99px;background:var(--line);overflow:hidden}
@@ -425,7 +432,8 @@ footer .latin{font-family:var(--latin);font-feature-settings:"onum";font-size:1.
 <section id="rsvp" class="pearl still">
   <div class="wrap narrow">
     <div class="sec-title"><span class="script">Will you join us</span><h2>出席回覆 (RSVP)</h2></div>
-    <p style="text-align:center;margin:-8px 0 2rem;color:var(--muted);text-wrap:balance">幸福邀請已送達<br class="m-br">只要 1 分鐘，領取您的專屬入場券</p>
+    <p style="text-align:center;margin:-8px 0 1.1rem;color:var(--muted);text-wrap:balance">幸福邀請已送達<br class="m-br">只要 1 分鐘，領取您的專屬入場券</p>
+    <div class="due-wrap"><p class="due" id="due"><span class="due-ic" aria-hidden="true">📮</span><span class="due-tx">請於 <b>2027 年 1 月 1 日（五）</b>前回覆</span><span class="due-cd" id="dueCd"></span></p></div>
 
     <div class="prog" aria-hidden="true"><span class="lab">報到進度</span><span class="bar"><i id="progBar"></i></span><span class="num" id="progNum">0/4</span></div>
 
@@ -493,26 +501,6 @@ footer .latin{font-family:var(--latin);font-feature-settings:"onum";font-size:1.
         </div>
       </div>
 
-      <fieldset class="field card">
-        <legend><span class="q"><b>8</b><span>🎁 幸福快遞！喜帖要送到哪裡開箱呢？ <span class="req">*</span></span></span></legend>
-        <div class="tiles">
-          <label class="tile"><input type="radio" name="card" value="實體喜帖"><span><span class="ic">💌</span><span class="tt">請給我實體喜帖</span></span></label>
-          <label class="tile"><input type="radio" name="card" value="電子喜帖"><span><span class="ic">📱</span><span class="tt">我有電子喜帖就夠嗨了</span></span></label>
-        </div>
-        <p class="err" id="e-card" hidden></p>
-        <div id="cardMore" hidden>
-          <div class="sub-field">
-            <label for="recipient">收件人 <span class="req">*</span></label>
-            <input id="recipient" name="recipient" type="text" autocomplete="name" placeholder="喜帖上要寫的收件人">
-            <p class="err" id="e-recipient" hidden></p>
-          </div>
-          <div class="sub-field">
-            <label for="address">寄送地址 <span class="req">*</span></label>
-            <input id="address" name="address" type="text" autocomplete="street-address" placeholder="例如：台南市安平區州平路289號">
-            <p class="err" id="e-address" hidden></p>
-          </div>
-        </div>
-      </fieldset>
 
       <div class="field card">
         <div class="q"><b>9</b><label for="wish">✨ 派對許願池：當天想跟我們玩什麼？有沒有什麼話想對我們說？<span class="hint">自由選填～大家盡情許願，我們盡力滿足！</span></label></div>
@@ -616,11 +604,16 @@ const more = $("#attendMore");
 function renumber(){ let n=0; document.querySelectorAll("#rsvpForm .q b").forEach(b=>{ if(b.offsetParent!==null) b.textContent=++n; }); }
 document.querySelectorAll('input[name="attend"]').forEach(r=>r.addEventListener("change",()=>{
   more.hidden = r.value !== "會出席"; renumber();
-}));
-document.querySelectorAll('input[name="card"]').forEach(r=>r.addEventListener("change",()=>{
-  $("#cardMore").hidden = r.value !== "實體喜帖"; setErr("e-card","");
+
 }));
 renumber();
+/* ===== 回覆截止日倒數 ===== */
+(function(){const el=$("#due"),cd=$("#dueCd");if(!el)return;const end=new Date("2027-01-01T23:59:59+08:00"),now=new Date();
+const tp=d=>new Date(d.toLocaleString("en-US",{timeZone:"Asia/Taipei"}));const a=tp(now),b=tp(end);a.setHours(0,0,0,0);b.setHours(0,0,0,0);
+const days=Math.round((b-a)/864e5);
+if(now>end){el.classList.add("late");el.querySelector(".due-tx").innerHTML="回覆期限（1/1）已過，<br class=\"m-br\">仍可填寫，我們會盡量為您安排";cd.textContent="";}
+else if(days===0){cd.textContent="今天截止！";}
+else{cd.textContent="倒數 "+days+" 天";}})();
 
 
 /* ===== 活潑互動：進度、回應、計數說明、撒花 ===== */
@@ -675,13 +668,8 @@ $("#rsvpForm").addEventListener("submit", async e=>{
   setErr("e-phone", phone?"":"請留下聯絡電話");
   setErr("e-attend", attend?"":"請選擇是否出席");
   setErr("e-zone", zone?"":"請選擇您是哪一區的嘉賓");
-  const card=(document.querySelector('input[name="card"]:checked')||{}).value;
-  const recipient=$("#recipient").value.trim(), address=$("#address").value.trim();
-  const physical = card==="實體喜帖";
-  setErr("e-card", card?"":"請選擇喜帖要怎麼收");
-  setErr("e-recipient", physical&&!recipient?"請填寫收件人":"");
-  setErr("e-address", physical&&!address?"請填寫寄送地址":"");
-  if(!name||!phone||!attend||!zone||!card||(physical&&(!recipient||!address))){ const f=document.querySelector(".err:not([hidden])"); f&&f.scrollIntoView({block:"center",behavior:"smooth"}); return; }
+  const card="", recipient="", address="", physical=false;
+  if(!name||!phone||!attend||!zone){ const f=document.querySelector(".err:not([hidden])"); f&&f.scrollIntoView({block:"center",behavior:"smooth"}); return; }
 
   const going = attend === "會出席";
   const kids = going ? document.querySelector('input[name="kids"]:checked').value.split("|") : ["0",""];
