@@ -4,7 +4,7 @@
 <meta name="description" content="宥幸遇見妳 宜生都是你｜陳宥樵 & 蔡宜穎 2027.04.03 婚禮邀請">
 <meta property="og:type" content="website">
 <meta property="og:title" content="宥幸遇見妳　宜生都是你｜宥樵 &amp; 宜穎 婚禮邀請">
-<meta property="og:description" content="2027 年 4 月 3 日（六）12:00，台南大員皇冠假日酒店。誠摯邀請您，請點進來回覆出席。">
+<meta property="og:description" content="2027 年 4 月 3 日（六）11:30 入席、12:00 開席，台南大員皇冠假日酒店。誠摯邀請您，請點進來回覆出席。">
 <meta property="og:url" content="https://joe-and-ellie-20270403.github.io/wedding/">
 <meta property="og:image" content="https://joe-and-ellie-20270403.github.io/wedding/og.jpg">
 <meta property="og:image:width" content="1200">
@@ -195,6 +195,12 @@ section{padding-block:clamp(60px,9vw,108px);scroll-margin-top:60px}
 .info{text-align:center;min-width:0}
 .info .d{font-family:var(--latin);font-feature-settings:"onum";font-size:clamp(1.7rem,4vw,2.2rem);color:var(--ink);line-height:1.3;font-weight:500;letter-spacing:.04em}
 .info .t{font-family:var(--latin);font-feature-settings:"onum";font-size:1.5rem;color:var(--muted);margin:.2rem 0 1.1rem;letter-spacing:.12em}
+.tm{display:flex;justify-content:center;align-items:flex-end;gap:clamp(18px,4vw,30px);margin:.5rem 0 .35rem}
+.tm span{display:flex;flex-direction:column;align-items:center;font-family:var(--latin);font-size:1.5rem;color:var(--ink);letter-spacing:.1em;line-height:1.2}
+.tm span:last-child{color:var(--muted)}
+.tm small{font-family:var(--serif);font-size:.8rem;letter-spacing:.3em;color:var(--muted);margin-bottom:.25rem;padding-left:.3em}
+.tm i{width:1px;height:2.6rem;background:var(--line);align-self:center}
+.tm-note{margin:0 0 1.1rem;font-size:.86rem;letter-spacing:.08em;color:var(--muted)}
 .info .v{margin:0;color:var(--text)}
 .info .v small{display:block;color:var(--muted);font-size:.92rem}
 .info .links{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:center;margin:1.1rem 0 1.7rem}
@@ -401,12 +407,13 @@ footer .latin{font-family:var(--latin);font-feature-settings:"onum";font-size:1.
       <div class="photo"><img src="details.jpg?v=2" alt="宜穎與宥樵牽手站在木門前" loading="lazy"></div>
       <div class="info">
         <div class="d">2027年04月03日（六）</div>
-        <div class="t">12:00 – 15:00</div>
+        <div class="tm"><span><small>入席</small>11:30</span><i aria-hidden="true"></i><span><small>開席</small>12:00</span></div>
+        <p class="tm-note">宴席預計 15:00 結束</p>
         <p class="v">台南大員皇冠假日酒店　2 樓 宴會A廳
           <small>台南市安平區州平路 289 號</small></p>
         <div class="links">
           <a href="https://www.google.com/maps/search/?api=1&query=%E5%8F%B0%E5%8D%97%E5%A4%A7%E5%93%A1%E7%9A%87%E5%86%A0%E5%81%87%E6%97%A5%E9%85%92%E5%BA%97" target="_blank" rel="noopener">查看地圖</a>
-          <a href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=%E5%AE%A5%E6%A8%B5%20%26%20%E5%AE%9C%E7%A9%8E%20%E5%A9%9A%E7%A6%AE&dates=20270403T040000Z/20270403T070000Z&location=%E5%8F%B0%E5%8D%97%E5%A4%A7%E5%93%A1%E7%9A%87%E5%86%A0%E5%81%87%E6%97%A5%E9%85%92%E5%BA%97%EF%BC%8C%E5%8F%B0%E5%8D%97%E5%B8%82%E5%AE%89%E5%B9%B3%E5%8D%80%E5%B7%9E%E5%B9%B3%E8%B7%AF289%E8%99%9F" target="_blank" rel="noopener">加入行事曆</a>
+          <a href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=%E5%AE%A5%E6%A8%B5%20%26%20%E5%AE%9C%E7%A9%8E%20%E5%A9%9A%E7%A6%AE&dates=20270403T033000Z/20270403T070000Z&location=%E5%8F%B0%E5%8D%97%E5%A4%A7%E5%93%A1%E7%9A%87%E5%86%A0%E5%81%87%E6%97%A5%E9%85%92%E5%BA%97%EF%BC%8C%E5%8F%B0%E5%8D%97%E5%B8%82%E5%AE%89%E5%B9%B3%E5%8D%80%E5%B7%9E%E5%B9%B3%E8%B7%AF289%E8%99%9F" target="_blank" rel="noopener">加入行事曆</a>
         </div>
         <a class="btn" href="#rsvp">出席回覆 (RSVP)</a>
       </div>
@@ -719,7 +726,7 @@ $("#rsvpForm").addEventListener("submit", async e=>{
     $("#tkScript").textContent = going ? "Admit One" : "With Love";
     const zl=(document.querySelector('input[name="zone"]:checked').parentElement.querySelector(".tt")||{}).textContent||zone;
     const esc=t=>String(t).replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
-    $("#tkList").innerHTML = '<dt>嘉賓</dt><dd>'+esc(name)+'</dd><dt>區域</dt><dd>'+esc(zl)+'</dd>' + (physical ? '<dt>喜帖</dt><dd>實體喜帖將寄給 '+esc(recipient)+'</dd>' : '') + (going ? '<dt>人數</dt><dd>'+party+' 位</dd><dt>日期</dt><dd>2027.04.03（六）12:00</dd><dt>地點</dt><dd>台南大員皇冠假日酒店 2F</dd>' : '');
+    $("#tkList").innerHTML = '<dt>嘉賓</dt><dd>'+esc(name)+'</dd><dt>區域</dt><dd>'+esc(zl)+'</dd>' + (physical ? '<dt>喜帖</dt><dd>實體喜帖將寄給 '+esc(recipient)+'</dd>' : '') + (going ? '<dt>人數</dt><dd>'+party+' 位</dd><dt>日期</dt><dd>2027.04.03（六）11:30 入席</dd><dt>地點</dt><dd>台南大員皇冠假日酒店 2F</dd>' : '');
     $("#doneMsg").textContent = going ? "若人數或餐點有變動，請直接再填寫一次，我們會以最新的回覆為準。" : "雖然很可惜無法與您同樂，我們都收到您的心意了。";
     if(going) confetti();
     $("#rsvpDone").hidden=false; $("#rsvpDone").scrollIntoView({block:"center",behavior:"smooth"});
