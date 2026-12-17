@@ -20,7 +20,9 @@ main{padding:32px 20px;max-width:340px}img{border-radius:23%;box-shadow:0 10px 3
 <p id="tips">用 Safari 開啟這頁，點「分享」<svg width="21" height="26" viewBox="0 0 24 28" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M8 10H3V25H21V10H16M12 18V2M6 8L12 2L18 8"/></svg><br>選「加入主畫面」，再點「加入」。<br>若有「以 Web App 打開」，請保持開啟。</p>
 <a id="open" href="https://script.google.com/macros/s/AKfycbzoNZUvXC-5g6kjuDCw1cRUogt4qrmhDFi0rf6BKjCW6cAtM5WbOMMrYPBRa5W-7TlgcQ/exec">開啟統計面板</a>
 </main><script>
-if(navigator.standalone===true || matchMedia('(display-mode: standalone)').matches){
+if(new URLSearchParams(location.search).get('install')==='1' && !navigator.standalone && !matchMedia('(display-mode: standalone)').matches){
+ history.replaceState(null,'',location.pathname);
+}else{
  document.getElementById('tips').textContent='正在開啟手帳，若未跳轉請點下方按鈕。';
  location.replace(document.getElementById('open').href);
 }
