@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="zh-Hant"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="apple-mobile-web-app-title" content="婚禮手帳">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#faf7f3">
+<title>婚禮手帳</title>
+<link rel="apple-touch-icon" href="./apple-touch-icon.png">
+<link rel="icon" href="./apple-touch-icon.png">
+<style>
+body{margin:0;min-height:100vh;min-height:100svh;display:grid;place-items:center;background:linear-gradient(135deg,#faf7f3,#f4e8e4,#fffdf9);color:#4a2e29;font:17px/1.9 'Songti TC',serif;text-align:center}
+main{padding:32px 20px;max-width:340px}img{border-radius:23%;box-shadow:0 10px 35px #7b4f4424}h1{font-size:27px;letter-spacing:.15em;font-weight:500;margin:10px 0 0}small{color:#805d4e;letter-spacing:.22em}a{display:inline-block;padding:10px 30px;background:#71493f;color:white;border-radius:30px;text-decoration:none}p{margin:26px 0}svg{vertical-align:middle}
+</style></head>
+<body><main>
+<img src="./apple-touch-icon.png" width="126" height="126" alt="J & E">
+<h1>婚禮手帳</h1><small>2027 · 04 · 03</small>
+<p id="tips">用 Safari 開啟這頁，點「分享」<svg width="21" height="26" viewBox="0 0 24 28" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M8 10H3V25H21V10H16M12 18V2M6 8L12 2L18 8"/></svg><br>選「加入主畫面」，再點「加入」。<br>若有「以 Web App 打開」，請保持開啟。</p>
+<a id="open" href="https://script.google.com/macros/s/AKfycbzoNZUvXC-5g6kjuDCw1cRUogt4qrmhDFi0rf6BKjCW6cAtM5WbOMMrYPBRa5W-7TlgcQ/exec">開啟統計面板</a>
+</main><script>
+if(navigator.standalone===true || matchMedia('(display-mode: standalone)').matches){
+ document.getElementById('tips').textContent='正在開啟手帳，若未跳轉請點下方按鈕。';
+ location.replace(document.getElementById('open').href);
+}
+</script></body></html>
