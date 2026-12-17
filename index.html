@@ -177,6 +177,18 @@ section{padding-block:clamp(60px,9vw,108px);scroll-margin-top:60px}
 .sec-title h2::after{content:"";display:block;width:44px;height:1px;background:var(--champ);margin:.9rem auto 0}
 
 /* details */
+.invite{max-width:640px;margin:0 auto clamp(36px,6vw,60px);text-align:center}
+.fam{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:clamp(14px,3vw,36px)}
+.fam .side{padding:1.1rem .6rem}
+.fam .par{display:inline-grid;grid-template-columns:auto auto;column-gap:.6em;text-align:left;font-size:.95rem;letter-spacing:.12em;color:var(--muted);line-height:1.9}
+.fam .par .fu{color:var(--text);letter-spacing:.2em}
+.fam .who{display:block;margin-top:.45rem;font-size:1rem;letter-spacing:.18em;color:var(--text)}
+.fam .who b{font-weight:400;font-size:clamp(1.55rem,4vw,1.9rem);color:var(--ink);letter-spacing:.16em;margin-left:.35em;vertical-align:-.08em}
+.fam .amp{font-family:var(--script);font-size:clamp(2.4rem,6vw,3.2rem);color:var(--champ);line-height:1}
+.invite .orn{display:block;width:44px;height:1px;background:var(--champ);margin:1.2rem auto 1.3rem}
+.invite .formal{margin:0;font-size:1.02rem;line-height:2.1;letter-spacing:.14em;color:var(--text)}
+.invite .formal .lat{font-family:var(--latin);letter-spacing:.06em}
+@media (max-width:759px){.fam{grid-template-columns:1fr;gap:0}.fam .side{padding:.5rem 0}.fam .amp{margin:.1rem 0}}
 .details{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,64px);align-items:center}
 .details .photo{aspect-ratio:4/5;overflow:hidden;border-radius:18px;border:8px solid #fff;box-shadow:0 18px 40px rgba(74,46,41,.16)}
 .details .photo img{width:100%;height:100%;object-fit:cover;object-position:center 30%}
@@ -370,6 +382,21 @@ footer .latin{font-family:var(--latin);font-feature-settings:"onum";font-size:1.
 <section id="details">
   <div class="wrap">
     <div class="sec-title"><span class="script">Details</span><h2>婚宴資訊</h2></div>
+    <div class="invite rv">
+      <div class="fam">
+        <div class="side">
+          <span class="par"><span class="fu">陳府</span><span>陳龍材 先生</span><span></span><span>葉淑菁 女士</span></span>
+          <span class="who">之長男<b>宥樵</b></span>
+        </div>
+        <span class="amp" aria-hidden="true">&amp;</span>
+        <div class="side">
+          <span class="par"><span class="fu">蔡府</span><span>蔡萬定 先生</span><span></span><span>林淑華 女士</span></span>
+          <span class="who">之長女<b>宜穎</b></span>
+        </div>
+      </div>
+      <span class="orn" aria-hidden="true"></span>
+      <p class="formal">敬備喜筵　恭候　闔第光臨</p>
+    </div>
     <div class="details">
       <div class="photo"><img src="details.jpg?v=2" alt="宜穎與宥樵牽手站在木門前" loading="lazy"></div>
       <div class="info">
