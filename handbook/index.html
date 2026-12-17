@@ -1,29 +1,100 @@
-<!doctype html>
-<html lang="zh-Hant"><head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="robots" content="noindex,nofollow">
+<!doctype html><html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
 <meta name="apple-mobile-web-app-title" content="婚禮手帳">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="theme-color" content="#faf7f3">
-<title>婚禮手帳</title>
+<link rel="manifest" href="./manifest.webmanifest"><title>婚禮手帳</title>
 <link rel="apple-touch-icon" href="./apple-touch-icon.png">
 <link rel="icon" href="./apple-touch-icon.png">
+
+<link href="https://fonts.googleapis.com/css2?family=Cactus+Classical+Serif&family=Great+Vibes&family=Libre+Baskerville&display=swap" rel="stylesheet">
 <style>
-body{margin:0;min-height:100vh;min-height:100svh;display:grid;place-items:center;background:linear-gradient(135deg,#faf7f3,#f4e8e4,#fffdf9);color:#4a2e29;font:17px/1.9 'Songti TC',serif;text-align:center}
-main{padding:32px 20px;max-width:340px}img{border-radius:23%;box-shadow:0 10px 35px #7b4f4424}h1{font-size:27px;letter-spacing:.15em;font-weight:500;margin:10px 0 0}small{color:#805d4e;letter-spacing:.22em}a{display:inline-block;padding:10px 30px;background:#71493f;color:white;border-radius:30px;text-decoration:none}p{margin:26px 0}svg{vertical-align:middle}
-</style></head>
-<body><main>
-<img src="./apple-touch-icon.png" width="126" height="126" alt="J & E">
-<h1>婚禮手帳</h1><small>2027 · 04 · 03</small>
-<p id="tips">用 Safari 開啟這頁，點「分享」<svg width="21" height="26" viewBox="0 0 24 28" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M8 10H3V25H21V10H16M12 18V2M6 8L12 2L18 8"/></svg><br>選「加入主畫面」，再點「加入」。<br>若有「以 Web App 打開」，請保持開啟。</p>
-<a id="open" href="https://script.google.com/macros/s/AKfycbzoNZUvXC-5g6kjuDCw1cRUogt4qrmhDFi0rf6BKjCW6cAtM5WbOMMrYPBRa5W-7TlgcQ/exec">開啟統計面板</a>
-</main><script>
-if(new URLSearchParams(location.search).get('install')==='1' && !navigator.standalone && !matchMedia('(display-mode: standalone)').matches){
- history.replaceState(null,'',location.pathname);
-}else{
- document.getElementById('tips').textContent='正在開啟手帳，若未跳轉請點下方按鈕。';
- location.replace(document.getElementById('open').href);
+*{box-sizing:border-box}body{margin:0;color:#3f2622;background:linear-gradient(120deg,#faf7f3,#ede8e3 42%,#fffdf9 68%,#f4e8e4) fixed;font:16px/1.65 'Libre Baskerville','Cactus Classical Serif',PMingLiU,serif}
+main{width:min(1060px,92%);margin:auto;padding-bottom:36px}header,.row,nav{display:flex;align-items:center;justify-content:space-between;gap:10px}header{padding:19px 0;border-bottom:1px solid #dfd3ca}button{font:inherit;font-size:14px;cursor:pointer;border:1px solid #dacac0;border-radius:30px;background:#fff9;color:#704638;padding:8px 17px}button:hover,button.active{background:#71493f;color:white}
+i{font:36px 'Great Vibes','Brush Script MT',cursive;color:#7b4f44}section{display:flex;align-items:center;gap:32px;padding:30px 3%}aside{position:relative;width:122px;height:151px;border-radius:80px 80px 5px 5px;background:#eadecf;outline:1px solid #b8977f;outline-offset:5px;overflow:hidden;display:grid;place-items:center}img{position:absolute;width:100%;height:100%;object-fit:cover}h1,h2,p{margin:0;font-weight:400}h1{letter-spacing:5px;font-size:30px}h2{font-size:19px;letter-spacing:2px}small,footer{font-size:13px;color:#795e54}section div:last-child{margin-left:auto;text-align:center}strong{font-size:38px;font-weight:400;color:#71493f}nav{justify-content:start;gap:5px}nav button{border:none}nav small{margin-right:auto}
+.grid{display:grid;grid-template-columns:1.16fr 1fr;gap:16px;margin-top:16px}article,dialog{background:#fffdfbea;border:1px solid #fff;border-radius:21px;box-shadow:0 8px 30px #6045320a;padding:24px 28px}article:first-child{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,1fr);padding:22px 0;text-align:center}article:first-child div+div{border-left:1px solid #e2d7ce}strong{display:block;line-height:1.55}em{font:15px 'Cactus Classical Serif',serif;margin-left:5px}.bar{display:flex;height:10px;border-radius:9px;background:#efe8e2;overflow:hidden;margin:17px 0}.row{padding:9px 0;font-size:15px}.line{border-bottom:1px solid #eee5dd}.dot{display:inline-block;width:10px;height:10px;border-radius:100%;margin-right:9px}.empty{text-align:center;padding:23px 0 8px}.empty svg{display:block;margin:0 auto 12px}footer{text-align:center;padding-top:26px}dialog{width:min(490px,94%);color:inherit}dialog::backdrop{background:#36252166;backdrop-filter:blur(4px)}#letter{text-align:center;margin:20px 0;background:#faf5ef;border-radius:14px;padding:24px 14px}#letter p{margin:10px auto}button:focus-visible{outline:3px solid #b8977f}
+@media(max-width:700px){.grid{grid-template-columns:1fr;gap:12px}section{gap:17px;padding:25px 2%}aside{width:70px;height:100px}section i{font-size:24px}h1{font-size:20px;letter-spacing:2px}strong{font-size:29px}small,footer{font-size:12px}article:first-child{grid-template-columns:1fr 1fr;row-gap:20px}article:first-child div:nth-child(3){border:none}article{padding:20px}button{padding:7px 11px;font-size:13px}header i{font-size:29px}section div:last-child{font-size:12px}nav{flex-wrap:wrap}section small{display:block;max-width:130px}}
+.row span{overflow-wrap:anywhere}.row span:last-child{flex-shrink:0}
+[hidden]{display:none!important}#auth,#waiting{text-align:center;padding:32px 12px}#auth p{max-width:390px;margin:12px auto}input{font:16px inherit;padding:12px;border:1px solid #dacac0;border-radius:16px;background:white;width:min(100%,300px);font-size:16px}a{color:#71493f}#waiting img{width:86px;height:86px;border-radius:24%;animation:pulse 1.5s ease-in-out infinite alternate}@keyframes pulse{to{box-shadow:0 0 28px #b8977f77;transform:translateY(-4px)}}@media(prefers-reduced-motion:reduce){#waiting img{animation:none}}footer button{margin:12px}
+</style>
+<main><article hidden id="install">點 Safari 分享 → 加入主畫面，然後從桌面開啟手帳。</article><header><i>Joe & Ellie</i><button hidden id="refresh" onclick="load()">更新統計</button></header>
+<section><aside><i>J & E</i><img alt="" src="https://joe-and-ellie-20270403.github.io/wedding/walk.jpg?v=2" onerror="this.remove()"></aside><div><i>Our Wedding</i><h1>宥樵 & 宜穎</h1><small>2027.04.03　台南大員皇冠假日酒店</small></div><div id="days"></div></section>
+<nav><small id="status" role="status"></small></nav>
+<div id="waiting"><img alt="J & E" src="./apple-touch-icon.png"><p>正在整理婚禮回覆…</p></div>
+<article hidden id="auth"><h2>連結婚禮手帳</h2><p>輸入另一半傳來的六位數配對碼</p>
+<form id="pair"><input id="code" type="text" inputmode="numeric" autocomplete="one-time-code" aria-label="六位數配對碼" placeholder="000000" pattern="[0-9]{6}" maxlength="6" required style="font-size:24px;letter-spacing:6px;text-align:center;width:205px"><p><button class="active">開始使用</button></p></form>
+<small>配對碼限用一次，五分鐘內有效。<br>僅在自己的手機上配對。</small>
+<p><a href="https://script.google.com/macros/s/AKfycbzoNZUvXC-5g6kjuDCw1cRUogt4qrmhDFi0rf6BKjCW6cAtM5WbOMMrYPBRa5W-7TlgcQ/exec" target="_blank" rel="noopener noreferrer">自己取得配對碼</a></p><small>登入後，在頁面底部展開「裝置管理」。</small></article>
+<div class="grid" id="panel" aria-live="polite"></div><footer><button hidden id="exit">解除這台裝置的配對</button><br><a href="https://script.google.com/macros/s/AKfycbzoNZUvXC-5g6kjuDCw1cRUogt4qrmhDFi0rf6BKjCW6cAtM5WbOMMrYPBRa5W-7TlgcQ/exec" rel="noreferrer">Google 私人面板</a><br>宥幸遇見妳　✧　宜生都是你<br>私人婚禮手帳 · 每分鐘自動更新</footer></main>
+
+<script>
+const $=id=>document.getElementById(id),d=Math.ceil((Date.parse('2027-04-03T00:00:00+08:00')-Date.now())/86400000)
+$('days').innerHTML=d>0?'距婚禮還有<strong>'+d+'</strong>天':d===0?'婚禮當天':'婚禮已圓滿結束'
+const row=(a,b)=>'<div class="row line"><span>'+a+'</span><span>'+b+'</span></div>',card=(a,b,c)=>'<div>'+a+'<strong>'+b+'</strong><small>'+c+'</small></div>'
+const esc=x=>String(x).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')
+function render(s){
+ const pct=s.house?Math.round(1000*s.matched/s.house)/10:0
+ const colors=['#7b4f44','#c99589','#d7be94','#adada0']
+ $('panel').innerHTML='<article>'+card('預計邀請',s.total+'<em>人</em>','名單共 '+s.house+' 戶')+card('收到回覆',s.count+'<em>戶</em>','含名單外 '+s.outside+' 戶')+card('確認出席',s.people+'<em>人</em>',s.going+' 戶出席')+card('名單回覆率',pct+'%',s.matched+' / '+s.house+' 戶已回覆')+'</article>'+
+ '<article><h2>邀請進度</h2><div class="bar"><span style="background:#856054;width:'+pct+'%"></span></div>'+row('名單內尚未回覆',s.house-s.matched+' 戶')+row('所有回覆中無法出席',s.count-s.going+' 戶')+row('名單標記已發出／其餘',s.sent+' 戶／'+(s.house-s.sent)+' 戶')+'<small>發送紀錄涵蓋各種邀請方式。</small></article>'+
+ '<article><h2>婚宴需求</h2>'+row('葷食',s.people-s.veg+' 人')+row('素食',s.veg+' 人')+row('兒童座椅',s.chairs+' 張')+row('實體喜帖需求',s.paper+' 份')+'</article>'+
+ '<article><h2>預邀人數分布</h2><div class="bar">'+s.sides.map((v,i)=>'<span style="width:'+v/(s.total||1)*100+'%;background:'+colors[i]+'"></span>').join('')+'</div>'+s.sides.map((v,i)=>row('<span class="dot" style="background:'+colors[i]+'"></span>'+['宥樵方','宜穎方','共同','其他'][i],v+' 人')).join('')+'</article>'+
+ '<article><h2>最新回覆</h2>'+(s.count?s.recent.map(r=>row(esc(r[0])+(r[1]?' · 名單外':''),r[2]?'出席 '+r[2]+' 人':'無法出席')).join(''):'<div class="empty"><svg width="66" height="56" viewBox="0 0 66 56" fill="#f4e8e4" stroke="#ae8871"><path d="M4 22L33 2L62 22V53H4Z"/><rect x="11" y="12" width="44" height="32" fill="white"/><path d="M4 22L33 41L62 22V53H4Z M4 53L25 36M62 53L41 36"/><path fill="#b8977f" d="M33 30Q21 21 29 20Q32 20 33 23Q37 17 40 22Q41 25 33 30"/></svg>等待第一封回覆<BR><small>賓客填完表單後，這裡會顯示最新動態。</small></div>')+'</article>'
+ $('status').textContent='婚禮總覽 · 更新於 '+s.time
+ $('refresh').disabled=false
 }
-</script></body></html>
+
+const api='https://script.google.com/macros/s/AKfycbzDquplgzG1gGkbpH-1cEQ3g3Ai3XbvLE4cDY2aeGzDdfy5nkAJQrprAqCcs3zt1FJulQ/exec',key='wedding.device.v1'
+const summaryKey='je.summary.v1'
+function forget(){localStorage.removeItem(key);localStorage.removeItem(summaryKey)}
+function saveSummary(s){
+ const summary={recent:[]}
+ for(const n of ['total','house','sent','matched','outside','count','going','people','veg','chairs','paper'])summary[n]=Number(s[n])
+ summary.sides=s.sides.map(Number)
+ summary.time=String(s.time)
+ try{localStorage.setItem(summaryKey,JSON.stringify({saved:Date.now(),summary}))}catch{}
+}
+function showLast(){
+ try{
+ const c=JSON.parse(localStorage.getItem(summaryKey))
+ if(!c||!localStorage.getItem(key)||Date.now()-c.saved>86400000)return
+ render(c.summary)
+ $('panel').lastElementChild.innerHTML='<h2>最新回覆</h2><p>連線更新後顯示姓名</p>'
+ $('refresh').hidden=$('exit').hidden=$('waiting').hidden=false
+ $('waiting').hidden=true
+ $('status').textContent='上次統計 · '+c.summary.time+' · 同步中'
+ }catch{clearView()}
+}
+let busy=false,version=0
+function clearView(){ $('panel').replaceChildren();$('exit').hidden=$('refresh').hidden=true }
+function login(msg){clearView();$('auth').hidden=false;$('status').textContent=msg}
+async function load(pairCode=''){
+ if(busy)return
+ const v=version
+ busy=true
+ try{
+  const token=localStorage.getItem(key)
+  if(!token&&!pairCode)return login('私人婚禮手帳 · 請先配對')
+  $('refresh').disabled=true;$('auth').hidden=true;$('waiting').hidden=!!$('panel').children.length
+  if(!$('panel').children.length)$('status').textContent='更新中…'
+  const res=await fetch(api,{method:'POST',credentials:'omit',cache:'no-store',referrerPolicy:'no-referrer',body:JSON.stringify(pairCode?{action:'pair',code:pairCode}:{action:'stats',token}),signal:typeof AbortSignal.timeout==='function'?AbortSignal.timeout(25000):undefined})
+  const data=await res.json()
+  if(v!==version)return
+  if(data.retry)throw Error();if(!data.ok){forget();return login(pairCode?'請核對配對碼。已使用、逾時或錯五次須重新產生。':'請重新配對這台裝置。')}
+  if(pairCode)localStorage.setItem(key,data.token)
+  saveSummary(data.stats);render(data.stats);$('exit').hidden=$('refresh').hidden=false
+ }catch(e){
+  if(v!==version)return
+  if(!pairCode&&$('panel').children.length){$('status').textContent='上次統計 · 無法連線，尚未更新';return}
+  clearView();$('status').textContent='無法連線或儲存配對，請重試或使用下方私人面板。'
+  $('refresh').hidden=false;$('auth').hidden=!pairCode
+ }finally{busy=false;$('waiting').hidden=true;$('refresh').disabled=false}
+}
+$('pair').onsubmit=e=>{e.preventDefault();const val=$('code').value.trim();$('code').value='';load(val)}
+$('exit').onclick=()=>{if(!confirm('解除後需要重新配對，確定嗎？'))return;version++;const token=localStorage.getItem(key);forget();login('已清除此裝置的配對');fetch(api,{method:'POST',credentials:'omit',body:JSON.stringify({action:'logout',token})}).catch(()=>{})}
+window.addEventListener('storage',e=>{if(e.key===key&&!e.newValue){version++;login('請重新配對')}})
+if(new URLSearchParams(location.search).has('install')){$('install').hidden=false;history.replaceState(null,'',location.pathname)}
+if('serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js',{scope:'./'}).catch(()=>{})
+showLast();load();setInterval(()=>{if(!document.hidden&&$('auth').hidden)load()},60000)
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&$('auth').hidden)load()})
+</script></html>
