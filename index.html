@@ -297,6 +297,16 @@ input[type=text]:focus,input[type=tel]:focus{outline:2px solid var(--accent);out
 .split{display:flex;height:10px;border-radius:99px;overflow:hidden;margin-top:.7rem;max-width:280px;background:var(--line)}
 .split i{display:block;height:100%;transition:flex .35s}
 .split .v{background:#8fae8b}.split .m{background:var(--champ)}
+.kid-row{display:flex;align-items:center;justify-content:space-between;gap:1rem;margin:.7rem 0 0}
+.kid-row .kl{white-space:nowrap;min-width:0;display:flex;align-items:center;gap:.5rem;font-size:1.02rem;letter-spacing:.08em;color:var(--text)}
+.kid-row .kl .ic{font-size:1.35rem}
+.kid-row .stepper{margin:0;flex:none}
+.kid-row .stepper output{min-width:56px}
+#l-kids{text-wrap:balance}
+@media (max-width:380px){.kid-row .stepper button{width:44px;height:44px}.kid-row .stepper output{min-width:44px}}
+#kidsCap .tot{font-size:.88rem;color:var(--muted);letter-spacing:.06em}
+#chairRow{animation:rise .35s ease}
+#chairRow[hidden]{display:none}
 .stepper{box-shadow:0 4px 12px rgba(74,46,41,.08)}
 .stepper button{width:52px;height:52px;font-size:1.5rem;transition:background .15s,transform .15s}
 .stepper button:active{transform:scale(.88);background:var(--blush)}
@@ -508,22 +518,29 @@ footer .latin{font-family:var(--latin);font-feature-settings:"onum";font-size:1.
 
       <div id="attendMore" hidden>
         <div class="field card">
-          <div class="q"><b>5</b><label id="l-party">會有幾位夥伴要一起來？<span class="hint">含填表人本人</span></label></div>
+          <div class="q"><b>5</b><label id="l-party">會有幾位大朋友要一起來？<span class="hint">含填表人本人，小神童請在下一題填寫</span></label></div>
           <div class="stepper" data-target="party" data-min="1" data-max="12" role="group" aria-labelledby="l-party">
             <button type="button" data-d="-1" aria-label="減少">−</button><output id="party">1</output><button type="button" data-d="1" aria-label="增加">+</button>
           </div>
           <p class="cap" id="partyCap">一個人也精彩，歡迎！</p>
         </div>
 
-        <fieldset class="field card">
-          <legend><span class="q"><b>6</b><span>這次有帶「小神童玩家」一起來嗎？</span></span></legend>
-          <div class="tiles">
-            <label class="tile"><input type="radio" name="kids" value="0|沒有，我們都是大朋友" checked><span><span class="ic">🧑‍🤝‍🧑</span><span class="tt">沒有</span><span class="ss">我們都是大朋友</span></span></label>
-            <label class="tile"><input type="radio" name="kids" value="0|有，帶著小神童來組隊(不需要兒童座椅)"><span><span class="ic">🧒</span><span class="tt">有小神童</span><span class="ss">來組隊，不需要兒童座椅</span></span></label>
-            <label class="tile"><input type="radio" name="kids" value="1|有，請幫我們準備兒童座椅1張"><span><span class="ic">🪑</span><span class="tt">兒童座椅 1 張</span><span class="ss">請幫我們準備</span></span></label>
-            <label class="tile"><input type="radio" name="kids" value="2|有，請幫我們準備兒童座椅2張"><span><span class="ic">🪑🪑</span><span class="tt">兒童座椅 2 張</span><span class="ss">請幫我們準備</span></span></label>
+        <div class="field card">
+          <div class="q"><b>6</b><label id="l-kids">這次有帶「小神童玩家」一起來嗎？<span class="hint">沒有請維持 0</span></label></div>
+          <div class="kid-row">
+            <span class="kl"><span class="ic" aria-hidden="true">🧒</span>小神童</span>
+            <div class="stepper" data-target="kidsN" data-min="0" data-max="11" role="group" aria-label="小神童人數">
+              <button type="button" data-d="-1" aria-label="減少">−</button><output id="kidsN">0</output><button type="button" data-d="1" aria-label="增加">+</button>
+            </div>
           </div>
-        </fieldset>
+          <div class="kid-row" id="chairRow" hidden>
+            <span class="kl"><span class="ic" aria-hidden="true">🪑</span>兒童座椅</span>
+            <div class="stepper" data-target="chairs" data-min="0" data-max="11" role="group" aria-label="兒童座椅張數">
+              <button type="button" data-d="-1" aria-label="減少">−</button><output id="chairs">0</output><button type="button" data-d="1" aria-label="增加">+</button>
+            </div>
+          </div>
+          <p class="cap" id="kidsCap">我們都是大朋友！</p>
+        </div>
 
         <div class="field card">
           <div class="q"><b>7</b><label id="l-veg">派對餵食計畫：有幾位吃素？<span class="hint">專屬草食系美顏組（素食）人數，沒有請維持 0，其餘為大快朵頤肉肉組（葷食）</span></label></div>
@@ -667,9 +684,14 @@ function partyCap(){
   const n=+$("#party").textContent, v=+$("#veg").textContent;
   const msg={1:"一個人也精彩，歡迎！",2:"雙人組出擊！",3:"三人小隊集合！",4:"四人行，熱鬧起來了！"};
   $("#partyCap").textContent = msg[n] || (n+" 人大部隊，氣勢十足！");
-  const veg=Math.min(v,n), meat=n-veg;
+  const tot=n+(+$("#kidsN").textContent), veg=Math.min(v,tot), meat=tot-veg;
+  $("#veg").textContent=veg;
   $("#vegCap").textContent = veg===0 ? "全員大快朵頤肉肉組！" : (meat===0 ? "全員草食系美顏組，今天吃得很清爽！" : "草食系 "+veg+" 位 ＋ 肉肉組 "+meat+" 位，廚房記下了！");
   $("#splitV").style.flex=veg; $("#splitM").style.flex=Math.max(meat,veg===0?1:0);
+  const kO=$("#kidsN"), cO=$("#chairs");
+  const k=+kO.textContent; let c=Math.min(+cO.textContent, k); cO.textContent=c;
+  $("#chairRow").hidden = k===0;
+  $("#kidsCap").innerHTML = k===0 ? "我們都是大朋友！" : (k+" 位小神童報到"+(c===0?"，不需要兒童座椅":"，"+c+" 張兒童座椅幫您準備好！")+'<br><span class="tot">全隊共 '+(n+k)+' 位：大朋友 '+n+'＋小神童 '+k+'</span>');
 }
 document.querySelectorAll(".stepper").forEach(st=>st.addEventListener("click",e=>{
   if(!e.target.closest("button")) return;
@@ -706,8 +728,9 @@ $("#rsvpForm").addEventListener("submit", async e=>{
   if(!name||!phone||!attend||!zone){ const f=document.querySelector(".err:not([hidden])"); f&&f.scrollIntoView({block:"center",behavior:"smooth"}); return; }
 
   const going = attend === "會出席";
-  const kids = going ? document.querySelector('input[name="kids"]:checked').value.split("|") : ["0",""];
-  const party = going ? +$("#party").textContent : 0;
+  const kN = going ? +$("#kidsN").textContent : 0, cN = going ? Math.min(+$("#chairs").textContent, kN) : 0;
+  const party = going ? +$("#party").textContent + kN : 0;
+  const kids = going ? [String(cN), kN===0 ? "沒有，我們都是大朋友" : "小朋友 "+kN+" 位，兒童座椅 "+cN+" 張"] : ["0",""];
   let veg = going ? +$("#veg").textContent : 0;
   if (veg > party) veg = party;
   const payload = {action:"rsvp", name, phone, attend, zone, party, chairs:+kids[0], kids:kids[1], veg, card, recipient:physical?recipient:"", address:physical?address:"", wish:$("#wish").value.trim()};
@@ -726,7 +749,7 @@ $("#rsvpForm").addEventListener("submit", async e=>{
     $("#tkScript").textContent = going ? "Admit One" : "With Love";
     const zl=(document.querySelector('input[name="zone"]:checked').parentElement.querySelector(".tt")||{}).textContent||zone;
     const esc=t=>String(t).replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
-    $("#tkList").innerHTML = '<dt>嘉賓</dt><dd>'+esc(name)+'</dd><dt>區域</dt><dd>'+esc(zl)+'</dd>' + (physical ? '<dt>喜帖</dt><dd>實體喜帖將寄給 '+esc(recipient)+'</dd>' : '') + (going ? '<dt>人數</dt><dd>'+party+' 位</dd><dt>日期</dt><dd>2027.04.03（六）11:30 入席</dd><dt>地點</dt><dd>台南大員皇冠假日酒店 2F</dd>' : '');
+    $("#tkList").innerHTML = '<dt>嘉賓</dt><dd>'+esc(name)+'</dd><dt>區域</dt><dd>'+esc(zl)+'</dd>' + (physical ? '<dt>喜帖</dt><dd>實體喜帖將寄給 '+esc(recipient)+'</dd>' : '') + (going ? '<dt>人數</dt><dd>'+party+' 位'+(kN?'（含小神童 '+kN+' 位）':'')+'</dd><dt>日期</dt><dd>2027.04.03（六）11:30 入席</dd><dt>地點</dt><dd>台南大員皇冠假日酒店 2F</dd>' : '');
     $("#doneMsg").textContent = going ? "若人數或餐點有變動，請直接再填寫一次，我們會以最新的回覆為準。" : "雖然很可惜無法與您同樂，我們都收到您的心意了。";
     if(going) confetti();
     $("#rsvpDone").hidden=false; $("#rsvpDone").scrollIntoView({block:"center",behavior:"smooth"});
