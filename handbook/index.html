@@ -35,11 +35,12 @@ const esc=x=>String(x).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'
 function render(s){
  const pct=s.house?Math.round(1000*s.matched/s.house)/10:0
  const colors=['#7b4f44','#c99589','#d7be94','#adada0']
- $('panel').innerHTML='<article>'+card('預計邀請',s.total+'<em>人</em>','名單共 '+s.house+' 戶')+card('收到回覆',s.count+'<em>戶</em>','含名單外 '+s.outside+' 戶')+card('確認出席',s.people+'<em>人</em>',s.going+' 戶出席')+card('名單回覆率',pct+'%',s.matched+' / '+s.house+' 戶已回覆')+'</article>'+
+ $('panel').innerHTML='<article>'+card('預計邀請',s.total+'<em>人</em>','名單共 '+s.house+' 戶')+card('收到回覆',s.count+'<em>戶</em>','含未配對 '+s.outside+' 戶')+card('確認出席',s.people+'<em>人</em>',s.going+' 戶出席')+card('名單回覆率',pct+'%',s.matched+' / '+s.house+' 戶已回覆')+'</article>'+
  '<article><h2>邀請進度</h2><div class="bar"><span style="background:#856054;width:'+pct+'%"></span></div>'+row('名單內尚未回覆',s.house-s.matched+' 戶')+row('所有回覆中無法出席',s.count-s.going+' 戶')+row('名單標記已發出／其餘',s.sent+' 戶／'+(s.house-s.sent)+' 戶')+'<small>發送紀錄涵蓋各種邀請方式。</small></article>'+
  '<article><h2>婚宴需求</h2>'+row('葷食',s.people-s.veg+' 人')+row('素食',s.veg+' 人')+row('兒童座椅',s.chairs+' 張')+row('實體喜帖需求',s.paper+' 份')+'</article>'+
  '<article><h2>預邀人數分布</h2><div class="bar">'+s.sides.map((v,i)=>'<span style="width:'+v/(s.total||1)*100+'%;background:'+colors[i]+'"></span>').join('')+'</div>'+s.sides.map((v,i)=>row('<span class="dot" style="background:'+colors[i]+'"></span>'+['宥樵方','宜穎方','共同','其他'][i],v+' 人')).join('')+'</article>'+
- '<article><h2>最新回覆</h2>'+(s.count?s.recent.map(r=>row(esc(r[0])+(r[1]?' · 名單外':''),r[2]?'出席 '+r[2]+' 人':'無法出席')).join(''):'<div class="empty"><svg width="66" height="56" viewBox="0 0 66 56" fill="#f4e8e4" stroke="#ae8871"><path d="M4 22L33 2L62 22V53H4Z"/><rect x="11" y="12" width="44" height="32" fill="white"/><path d="M4 22L33 41L62 22V53H4Z M4 53L25 36M62 53L41 36"/><path fill="#b8977f" d="M33 30Q21 21 29 20Q32 20 33 23Q37 17 40 22Q41 25 33 30"/></svg>等待第一封回覆<BR><small>賓客填完表單後，這裡會顯示最新動態。</small></div>')+'</article>'
+ (s.zones?'<article><h2>出席組成</h2>'+row('大朋友',s.adults+' 位')+row('小神童',s.children+' 位')+row('已含在出席總數',s.people+' 位')+(s.unknown?'<p>大人與小朋友待確認 · '+s.unknown+' 人</p><small>'+s.pending.map(esc).join('、')+'</small>':'<small>兒童座椅另計，不增加人數。</small>')+(s.outside?'<details style="margin-top:14px"><summary style="cursor:pointer">名單未配對 · '+s.outside+' 戶</summary><p style="overflow-wrap:anywhere">'+s.unmatched.map(esc).join('、')+'</p><small>已計入回覆，出席者也已列入餐廳人數。</small></details>':'')+'</article><article><h2>各分區出席人數</h2>'+s.zones.map(z=>row(esc(z[0].split('(')[0]),z[1]+' 人')).join('')+'</article>':'')+
+ '<article><h2>最新回覆</h2>'+(s.count?s.recent.map(r=>row(esc(r[0])+(r[1]?' · 未配對':''),r[2]?'出席 '+r[2]+' 人':'無法出席')).join(''):'<div class="empty"><svg width="66" height="56" viewBox="0 0 66 56" fill="#f4e8e4" stroke="#ae8871"><path d="M4 22L33 2L62 22V53H4Z"/><rect x="11" y="12" width="44" height="32" fill="white"/><path d="M4 22L33 41L62 22V53H4Z M4 53L25 36M62 53L41 36"/><path fill="#b8977f" d="M33 30Q21 21 29 20Q32 20 33 23Q37 17 40 22Q41 25 33 30"/></svg>等待第一封回覆<BR><small>賓客填完表單後，這裡會顯示最新動態。</small></div>')+'</article>'
  $('status').textContent='婚禮總覽 · 更新於 '+s.time
  $('refresh').disabled=false
 }
@@ -51,6 +52,7 @@ function saveSummary(s){
  const summary={recent:[]}
  for(const n of ['total','house','sent','matched','outside','count','going','people','veg','chairs','paper'])summary[n]=Number(s[n])
  summary.sides=s.sides.map(Number)
+ if(s.zones){summary.zones=s.zones;summary.adults=s.adults;summary.children=s.children;summary.unknown=s.unknown;summary.pending=['連線更新後顯示姓名'];summary.unmatched=['連線更新後顯示姓名']}
  summary.time=String(s.time)
  try{localStorage.setItem(summaryKey,JSON.stringify({saved:Date.now(),summary}))}catch{}
 }
