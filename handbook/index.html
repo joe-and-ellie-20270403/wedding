@@ -123,7 +123,33 @@ body.organize:not(.individual) #guestSection,body.organize #groupSection,body.or
 @media(max-width:620px){.mast small{order:3;width:100%}.mast #helpOpen{font-size:14px;min-height:36px;padding:5px 9px}#howto article{font-size:16px;padding:14px 18px}.dock button[data-view=groups]{white-space:nowrap;font-size:11px}}
 </style>
 <dialog id="deleteDialog" aria-labelledby="deleteTitle"><h2 id="deleteTitle">刪除同桌群組？</h2><strong id="deleteName"></strong><p id="deleteImpact"></p><p>只刪除群組，保留賓客、分類、邀請配對與桌次。要細分群組，可以取消後只移動部分成員。</p><p role="status" id="deleteStatus"></p><footer><button id="deleteNo" autofocus>取消</button><button id="deleteYes">確認刪除</button></footer></dialog><dialog id="renameDialog" aria-labelledby="renameTitle"><form id="renameForm"><h2 id="renameTitle">重新命名同桌群組</h2><label>群組名稱<input id="renameInput" maxlength="100" required autocomplete="off"></label><p>只會改名稱，成員、分類、邀請配對和桌次都會保留。</p><div id="renameError" role="alert"></div><footer><button type="button" id="renameCancel">取消</button><button class="primary" id="renameSave">儲存名稱</button></footer></form></dialog><dialog id="howto" aria-labelledby="guideTitle">
-<header><h2 id="guideTitle">操作指南</h2><button type="button" onclick="this.closest('dialog').close()" autofocus>關閉</button></header>
+<header><h2 id="guideTitle">操作指南</h2><button type="button" onclick="this.closest('dialog').close()" autofocus>關閉</button></header><style>
+#howto header{z-index:3}#tour{padding:16px 20px 4px}
+#tour .tourTabs{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+#tour button{padding:8px 6px;min-height:42px;font:15px system-ui;border-radius:11px}
+#tour button[aria-pressed=true],#tour #forward{background:#805748;color:white}
+#tour .sampleArea{background:#f6efe5;border-radius:16px;padding:14px;margin-top:12px}
+#tour .fake{background:white;border:1px solid #e3d7ca;padding:15px;border-radius:14px;line-height:1.6;color:#543f35;font-size:16px}
+#tour .fake>div{display:flex;gap:6px;align-items:center;justify-content:space-between;margin:10px 0;flex-wrap:wrap}
+#tour .fake span{border:1px solid #ded0c6;border-radius:8px;padding:7px 9px;display:inline-block;font-size:15px}
+#tour .fake .tap{background:#fff0d4;color:#743c19;box-shadow:0 0 0 2px #aa5b23;border-color:#fff;font-weight:bold;cursor:pointer}
+#tour .tap:before{content:'➜ ';color:#944516}#tour .fake small{font-size:14px;color:#6e584a}
+#tour .tourRow{display:flex;align-items:center;justify-content:space-between;gap:8px}
+#tour #tourText{font-size:17px;line-height:1.6;margin:12px 0}
+#tour .dotStep{display:inline-block;width:9px;height:9px;margin:3px;border-radius:50%;background:#ddcabc}
+#tour .dotStep.current{background:#835443;width:22px;border-radius:5px}
+#tour #tourPrev:disabled{opacity:.45}
+@media(max-width:540px){#tour{padding:12px}#tour .sampleArea{padding:10px}#tour .fake{padding:10px}#tour .fake span{font-size:14px}}
+</style>
+<div id="tour">
+<div class="tourTabs" id="tourTabs"></div>
+<div class="sampleArea">
+<div class="tourRow"><strong id="tourStep"></strong><small>示意圖 · 不會更動名單</small></div>
+<div id="tourText" aria-live="polite"></div>
+<div class="fake" id="tourPicture"></div>
+</div>
+<div class="tourRow" style="margin-top:10px"><button id="tourPrev">上一步</button><div id="tourDots" aria-hidden="true"></div><button id="forward">下一步</button></div>
+</div>
 <article>
 <p class="sample" id="helpNow"></p>
 <details open><summary>分類、同桌群組、桌次有什麼不同？</summary>
@@ -131,13 +157,48 @@ body.organize:not(.individual) #guestSection,body.organize #groupSection,body.or
 <p><b>同桌群組</b>方便你們一起選人，例如「宜穎大學同學」。可以不填，也不會自動排桌。</p>
 <p><b>桌次</b>才是實際座位。例如「大學同學」6 人和「閨蜜團」4 人，可以一起安排在第 3 桌。</p></details>
 <details><summary>怎麼把幾戶朋友安排在一起？</summary><p id="helpSteps"></p><p>只排一次的話，可以跳過分組，直接勾選賓客安排同桌。</p></details>
-<details><summary>刪除群組會刪掉賓客嗎？</summary><p>不會。成員回到未分組，原有桌次和配對都保留。若只是要拆組，請新增群組後把部分成員移過去。</p></details><details><summary>如何改名或把一組拆成兩組？</summary><p>電腦版從「賓客管理」進入「管理同桌群組」，手機直接點「同桌群組」。按卡片下方的「重新命名」即可改名。</p><p>想細分時，先新增另一組，再從原群組勾選要移動的賓客，選擇新群組並加入。原本桌次會保留。</p></details><details><summary>換組或移出群組，原本的座位會變嗎？</summary><p>不會。每戶只能屬於一個同桌群組，換組或移出只會改變群組。要換桌，請另外選擇新桌號並確認。</p></details>
-<details><summary>為什麼找不到想排的桌號？</summary><p>先看勾選的出席人數和該桌剩餘座位。一般桌不夠坐時，可以分兩批安排。主桌請到「主桌安排」逐位處理。</p></details>
+<details><summary>怎麼加入賓客、移組或移出？</summary><p>點群組卡片 →「＋ 加入賓客」→ 搜尋姓名並勾選 →「確認加入」。已在其他群組的賓客會移到這一組。</p><p>要移動部分成員，先勾選姓名，再按「移至其他群組」或「移出群組」。移出只會讓該戶回到未分組。</p></details>
+<details><summary>整組入座和分批排桌怎麼選？</summary><p>點群組卡片後，按「安排整組入座」會包含整組出席者，不受搜尋或勾選限制。選一般桌，確認排入後的剩餘座位，再按「確認排桌」。</p><p>若整組坐不下，先關閉視窗，勾選第一批成員 →「安排桌次」→ 選桌 →「確認排桌」，再安排下一批。已排桌的人會換桌，主桌席位不動。</p></details>
+<details><summary>刪除群組會刪掉賓客嗎？</summary><p>不會。成員回到未分組，原有桌次和配對都保留。若只是要拆組，請新增群組後把部分成員移過去。</p></details><details><summary>如何改名或把一組拆成兩組？</summary><p>電腦版從「賓客管理」進入「管理同桌群組」，手機直接點「同桌群組」。點群組卡片，在成員區按「⋯ 更多」即可改名、編輯設定或刪除。</p><p>想細分時，先新增另一組，再從原群組勾選要移動的賓客，按「移至其他群組」，選新群組後按「確認移動」。原本桌次會保留。</p></details><details><summary>換組或移出群組，原本的座位會變嗎？</summary><p>不會。每戶只能屬於一個同桌群組，換組或移出只會改變群組。要換桌，請另外選擇新桌號並確認。</p></details>
+<details><summary>為什麼找不到想排的桌號？</summary><p>先看勾選的出席人數和該桌剩餘座位。只會列出坐得下的一般桌。原本已坐在該桌的人不重複占位。主桌請到「主桌安排」逐位處理。</p></details>
 <details><summary>回覆率和待處理回覆怎麼算？</summary><p>回覆率以追蹤中的邀請為準，排除不追蹤項目。手動配對、同桌群組連結的邀請和自動配對都會計入，無法出席也算回覆。單純分類或加入未連結邀請的群組不會提高回覆率。</p><p>待處理只列出尚未配對、仍待分類或覆核且未分組的回覆。已選「不配對」的賓客也會略過。展開姓名差異可查看原始比對結果。</p></details><details><summary>邀請配對有什麼用？</summary><p>當賓客填寫的名字和邀請名單不同，例如填了暱稱，到「邀請回覆追蹤」核對回覆屬於哪一份邀請。配對不會替賓客安排桌位。</p></details>
 <details><summary>怎麼修改備註或配對？</summary><p>電腦版在名單點「明細」，再按「編輯詳細資料」。手機版點選賓客即可編輯。儲存後會更新兩人共用的管理資料。</p></details>
 </article></dialog>
 <div id="tabs"></div><header class="top"><div><h1 id="pageTitle">婚宴總覽</h1><div class="sub" id="pageSub">即時掌握分類、回覆、桌位及宴席需求</div></div><div class="top-actions"><div class="sync off" id="sync"><i class="dot"></i> 載入中</div><button id="refresh" class="ghost">重新整理</button></div></header><div id="banner" class="statusline"></div><div id="hero"><img alt="宥樵與宜穎" src="../walk.jpg?v=2"><div><em>Our Wedding</em><h2>宥樵 ＆ 宜穎</h2><small>2027.04.03<wbr><span class="hotel"> 台南大員皇冠假日酒店</span></small></div><div id="days"></div></div><div class="metrics" id="metrics"><div class="metric"><small>表單回覆</small><strong>–</strong></div><div class="metric"><small>確認出席人數</small><strong>–</strong></div><div class="metric pending"><small>待分類戶數</small><strong>–</strong></div><div class="metric unseated"><small>待排桌人數</small><strong>–</strong></div></div>
-<section id="dashboardSection" class="section active"><div id="dashboard" class="dashboard-grid"></div></section><section id="groupSection" class="section"><div class="layout"><div class="panel"><div class="group-title"><h2>分類與同桌群組</h2><button class="primary" id="newGroup">新增同桌群組</button></div><p class="sub">沿用既有分類；未指定同桌群組的賓客仍在原分類之下。</p><div class="group-controls"><select id="groupSide" aria-label="同桌群組所屬方"><option value="">全部所屬方</option><option>宥樵</option><option>宜穎</option><option>共同</option><option>待確認</option></select><input id="groupSearch" placeholder="搜尋同桌群組或賓客" aria-label="搜尋同桌群組或賓客"></div><div class="group-categories" id="groupCategories"></div><div id="groupCards" class="group-cards"></div><div id="groupLegend" class="group-summary"></div></div><div class="stack"><div class="panel group-anchor" id="groupEditor" hidden></div><div class="panel"><div class="group-title"><h2 id="groupPeopleTitle">分類內賓客</h2><button id="groupAllPeople" class="mini">顯示分類全部賓客</button></div><div class="group-controls"><label><input type="checkbox" id="groupSelectAll" style="width:18px;vertical-align:middle"> 全選本頁</label><span class="sub" id="groupCheckedCount"></span><button id="groupClear" class="mini">清除選取</button></div><div class="group-action"><select id="groupTarget" aria-label="指定同桌群組"></select><button id="groupAssign" class="primary">將勾選賓客加入同桌群組</button><button id="groupUnassign">移除同桌群組（保留分類）</button></div><div class="group-action"><select id="groupTable" aria-label="同桌群組桌號"></select><button id="groupSeat" class="primary">將勾選出席者安排同桌</button></div><div class="sub">可先點同桌群組再全選；同桌安排不會改分類、備註或主桌席位，座位不足會拒絕儲存。</div><div class="group-list" id="groupPeople"></div></div></div></div></section><section id="inviteSection" class="section"><div class="panel"><div class="group-title"><h2>邀請名單回覆追蹤</h2><button id="newInvite" class="primary">新增邀請</button></div><div id="inviteEditPanel" class="pair-panel" hidden></div><p class="sub">依現有完整姓名及已確認配對判斷；二字衝突或疑似配對列為待覆核，不當成已回覆。</p><div class="tools"><input id="inviteSearch" aria-label="搜尋邀請名單" placeholder="搜尋邀請姓名"><select id="inviteFilter" aria-label="回覆狀態"><option value="open">尚未確認回覆</option><option value="all">全部邀請</option><option value="confirmed">已配對回覆</option><option value="review">疑似配對／待覆核</option><option value="missing">未找到回覆</option><option value="excluded">已排除項目</option></select></div><div id="inviteCount" class="sub"></div><div id="pairPanel" class="pair-panel group-anchor" hidden></div><div id="inviteList" class="invite-list"></div></div></section><section id="guestSection" class="section"><div class="layout"><div class="panel"><div style="display:flex;justify-content:space-between;align-items:center"><h2 id="listTitle">待處理名單</h2><span class="sub" id="listCount"></span></div><div id="sideTabs" class="side-tabs"></div><div class="tools"><input id="search" placeholder="搜尋姓名、分類或備註" aria-label="搜尋賓客"><select id="sideFilter" aria-label="所屬方篩選"><option value="">所有所屬方</option><option>宥樵</option><option>宜穎</option><option>共同</option><option>待確認</option></select><select id="attendanceFilter" aria-label="出席篩選"><option value="">全部出席狀態</option><option value="yes">會出席</option><option value="no">無法出席／其他</option></select><select id="guestGroupFilter" aria-label="同桌群組篩選"><option value="">全部同桌群組</option></select><select id="categoryFilter" aria-label="分類篩選"><option value="">全部分類</option></select></div><div class="batchbar"><label><input type="checkbox" id="selectVisible"> 選取本頁結果</label><span id="batchCount" class="sub"></span><button class="mini" id="clearChecked">清除勾選</button></div><div id="batchBox" class="batch" hidden><strong>批次分類及同桌群組</strong><div class="tools"><select id="batchSide" aria-label="批次所屬方"></select><select id="batchCategory" aria-label="批次內部分類"></select><button id="batchSave" class="primary">套用到勾選賓客</button></div><div class="sub">未選擇的欄位保留原值，備註及桌次不受影響。</div><div class="group-action"><select id="batchGroup" aria-label="批次指定同桌群組"></select><button id="batchGroupSave">儲存同桌群組</button><button id="batchNewGroup">新增同桌群組</button></div><div id="batchQuickGroup" hidden></div></div><div class="list" id="guestList"></div></div><div class="panel" id="guestEditor"><div class="empty">選擇一位賓客開始分類。</div></div></div></section>
+<section id="dashboardSection" class="section active"><div id="dashboard" class="dashboard-grid"></div></section><section id="groupSection" class="section"><div class="layout"><div class="panel"><div class="group-title"><h2>分類與同桌群組</h2><button class="primary" id="newGroup">新增同桌群組</button></div><p class="sub">沿用既有分類；未指定同桌群組的賓客仍在原分類之下。</p><div class="group-controls"><select id="groupSide" aria-label="同桌群組所屬方"><option value="">全部所屬方</option><option>宥樵</option><option>宜穎</option><option>共同</option><option>待確認</option></select><input id="groupSearch" placeholder="搜尋同桌群組或賓客" aria-label="搜尋同桌群組或賓客"></div><div class="group-categories" id="groupCategories"></div><div id="groupCards" class="group-cards"></div><div id="groupLegend" class="group-summary"></div></div><div class="stack"><div class="panel group-anchor" id="groupEditor" hidden></div><style>
+#memberPanel{min-width:0;scroll-margin-top:18px;scroll-margin-bottom:115px}#memberPanel [hidden],#memberPanel .legacy,#groupCards .groupBtns{display:none!important}
+#memberPanel input[type=checkbox],#moveDialog input[type=checkbox]{appearance:auto;width:19px;height:19px;min-height:19px;min-width:19px;padding:0;flex:0 0 19px;accent-color:#785447;margin:0}
+#memberPanel .lineup,#moveDialog footer{display:flex;gap:9px;flex-wrap:wrap;align-items:center}
+#memberPanel h2{flex:1;overflow-wrap:anywhere}#memberPanel .lineup>button{flex:1}
+#memberPanel #moreMenu{padding:10px;border:1px solid #e7d9cf;border-radius:12px;margin:10px 0;background:#fbf4ec}
+#memberPanel #pickMembers{margin:14px 0;border-top:1px solid #eaded4;padding-top:12px}
+#memberPanel #pickMembers label{display:flex;align-items:center;gap:9px;cursor:pointer}
+#memberPanel #groupCheckedCount{flex:1}
+#memberPanel #memberActions{background:#f6ebde;padding:10px;border-radius:12px;margin-bottom:10px}
+#memberPanel #groupPeople{max-height:58vh}#memberPanel .group-person{grid-template-columns:22px minmax(0,1fr) auto;padding:15px 2px}
+#memberPanel .group-person small{display:block}#memberPanel .group-person .group-chip{font-size:13px}
+#memberPanel.hasGroup .group-person .group-chip{display:none}
+#memberPanel #groupAllPeople{margin-top:14px}
+#moveDialog{width:min(94vw,540px);max-height:86dvh;border:0;border-radius:19px;padding:22px;background:#fffcf7;color:#513a30;font:16px/1.6 system-ui}
+#moveDialog::backdrop{background:#36241d66}#moveDialog footer{justify-content:flex-end;margin-top:15px}
+#moveDialog select,#moveDialog input,#moveDialog button{font-size:16px;min-height:44px}
+#moveDialog label{display:flex;align-items:center;gap:12px;padding:10px 4px;border-bottom:1px solid #ebddd4}
+#candidateList{max-height:33dvh;overflow:auto}#moveDialog #moveError{color:#943428}
+#memberPanel button{padding:9px 12px;white-space:normal;min-height:42px}
+@media(max-width:680px){#memberPanel .lineup>button{font-size:15px;padding:9px 5px;min-width:82px}#memberPanel #pickMembers button{flex:none}#memberPanel .group-person button{font-size:13px}}
+</style>
+<div class="panel" id="memberPanel">
+<div class="group-title"><h2 id="groupPeopleTitle"></h2><button id="moreToggle" aria-expanded="false" aria-controls="moreMenu">⋯ 更多</button></div>
+<div class="lineup" id="moreMenu" hidden><button id="changeName">重新命名</button><button id="settingsGroup">編輯群組設定</button><button class="delGroup" id="dropGroup">刪除群組</button></div>
+<p id="memberSummary"></p>
+<div class="lineup" id="wholeActions"><button id="addMembers">＋ 加入賓客</button><button class="primary" id="seatWhole">安排整組入座</button></div>
+<div id="pickMembers" class="lineup"><label><input type="checkbox" id="groupSelectAll">全選</label><span id="groupCheckedCount" class="sub"></span><button id="groupClear">取消勾選</button></div>
+<div class="lineup" id="memberActions" hidden><button id="groupAssign">移至其他群組</button><button id="groupUnassign">移出群組</button><button class="primary" id="groupSeat">安排桌次</button></div>
+<div class="legacy"><select id="groupTarget"></select><select id="groupTable"></select></div>
+<div class="group-list" id="groupPeople"></div><button id="groupAllPeople">返回全部賓客</button>
+<dialog id="moveDialog" aria-labelledby="moveTitle"><h2 id="moveTitle"></h2><p id="movePeople"></p><div id="moveFields"></div><p class="sub" id="moveHint"></p><div id="moveError" role="alert"></div><footer><button id="moveCancel" autofocus>取消</button><button id="moveSave" class="primary">確認</button></footer></dialog>
+</div>
+</div></div></section><section id="inviteSection" class="section"><div class="panel"><div class="group-title"><h2>邀請名單回覆追蹤</h2><button id="newInvite" class="primary">新增邀請</button></div><div id="inviteEditPanel" class="pair-panel" hidden></div><p class="sub">依現有完整姓名及已確認配對判斷；二字衝突或疑似配對列為待覆核，不當成已回覆。</p><div class="tools"><input id="inviteSearch" aria-label="搜尋邀請名單" placeholder="搜尋邀請姓名"><select id="inviteFilter" aria-label="回覆狀態"><option value="open">尚未確認回覆</option><option value="all">全部邀請</option><option value="confirmed">已配對回覆</option><option value="review">疑似配對／待覆核</option><option value="missing">未找到回覆</option><option value="excluded">已排除項目</option></select></div><div id="inviteCount" class="sub"></div><div id="pairPanel" class="pair-panel group-anchor" hidden></div><div id="inviteList" class="invite-list"></div></div></section><section id="guestSection" class="section"><div class="layout"><div class="panel"><div style="display:flex;justify-content:space-between;align-items:center"><h2 id="listTitle">待處理名單</h2><span class="sub" id="listCount"></span></div><div id="sideTabs" class="side-tabs"></div><div class="tools"><input id="search" placeholder="搜尋姓名、分類或備註" aria-label="搜尋賓客"><select id="sideFilter" aria-label="所屬方篩選"><option value="">所有所屬方</option><option>宥樵</option><option>宜穎</option><option>共同</option><option>待確認</option></select><select id="attendanceFilter" aria-label="出席篩選"><option value="">全部出席狀態</option><option value="yes">會出席</option><option value="no">無法出席／其他</option></select><select id="guestGroupFilter" aria-label="同桌群組篩選"><option value="">全部同桌群組</option></select><select id="categoryFilter" aria-label="分類篩選"><option value="">全部分類</option></select></div><div class="batchbar"><label><input type="checkbox" id="selectVisible"> 選取本頁結果</label><span id="batchCount" class="sub"></span><button class="mini" id="clearChecked">清除勾選</button></div><div id="batchBox" class="batch" hidden><strong>批次分類及同桌群組</strong><div class="tools"><select id="batchSide" aria-label="批次所屬方"></select><select id="batchCategory" aria-label="批次內部分類"></select><button id="batchSave" class="primary">套用到勾選賓客</button></div><div class="sub">未選擇的欄位保留原值，備註及桌次不受影響。</div><div class="group-action"><select id="batchGroup" aria-label="批次指定同桌群組"></select><button id="batchGroupSave">儲存同桌群組</button><button id="batchNewGroup">新增同桌群組</button></div><div id="batchQuickGroup" hidden></div></div><div class="list" id="guestList"></div></div><div class="panel" id="guestEditor"><div class="empty">選擇一位賓客開始分類。</div></div></div></section>
 <section id="tableSection" class="section"><div class="panel venue-panel"><div class="group-title"><div><h2>婚宴場地配置</h2><p class="sub">主桌 14 席 · 男方 10 桌 · 女方 9 桌 · 21 號預留</p></div><button class="primary" id="applyVenue">套用預設桌別</button></div><div id="venueStatus" class="venue-status"></div><div class="venue-actions"><button id="venueEditLayout" class="primary">編輯場地版面</button><div id="venueLayoutTools" hidden><div class="group-action"><button id="venueResetLayout">還原新人配置</button><select id="venueAddSelect" aria-label="新增桌號"></select><button id="venueAddBtn">新增桌位</button><button id="venueRemoveBtn" class="danger">移除選取桌位</button></div><div class="group-action"><button id="venueCancelLayout">取消變更</button><button id="venueSaveLayout" class="primary">儲存版面</button></div><p class="sub">拖曳桌位即可移動，點一下選取；桌號、容量、桌別及賓客配對不會因移動而改變。有賓客的桌位需先換桌才能移除。</p></div></div><div class="venue-legend"><span class="venue-dot main">主桌</span><span class="venue-dot groom">男方</span><span class="venue-dot bride">女方</span><span class="venue-dot shared">共同</span><span class="venue-dot reserve">預留</span></div><div class="venue-layout"><div class="venue-scroll"><div id="venueMap" class="venue-map" aria-label="婚宴場地桌次平面圖"></div></div><div id="venueDetail" class="venue-detail"></div></div><p class="sub">預設 20 桌＋1 桌預留；可新增備用桌、移動位置或移除空桌。位置是示意，實際間距、出入口及動線仍須與婚宴會館確認。</p></div><div class="tablelayout"><div class="stack"><div class="panel"><h2>桌位總覽</h2><div class="tools"><select id="tableFilter"><option value="configured">已設定桌次</option><option value="all">全部系統桌次（含未使用）</option><option>宥樵（男方）</option><option>宜穎（女方）</option><option>主桌</option><option>共同</option><option>預留</option></select><span class="sub">點選桌次調整容量，或在右側指定賓客桌號。</span></div><div id="tableGrid" class="tablegrid"></div></div><div class="panel" id="tableEditor"><div class="empty">選擇桌次查看名單及容量。</div></div></div><div class="stack"><div class="panel" style="display:none" aria-hidden="true"><h2>男女方桌號區間</h2><form id="rangeForm"><div id="rangeFields"></div><div class="actions"><button class="primary" type="submit">儲存區間</button></div></form></div><div class="panel"><h2>待排桌賓客</h2><div class="sub">桌號設定後自動統計容量。桌機亦可將此名單拖到桌位。</div><div id="unseated" class="mainlist"></div></div></div></div></section>
 <section id="mainSection" class="section"><div class="layout"><div class="panel"><h2>主桌個人名單</h2><p class="sub">同一戶可拆分到主桌與一般桌，每一位主桌親戚獨立登記。</p><button id="newMain" class="primary">新增主桌親戚</button><div class="mainlist" id="mainList"></div></div><div class="panel" id="mainEditor"><div class="empty">點選「新增主桌親戚」開始。</div></div></div></section></main></div><div id="toast" class="toast" role="status" aria-live="polite"></div>
 <script>
@@ -237,8 +298,8 @@ function normName(s){return String(s||'').normalize('NFKC').replace(/[\s·・．
 const gd=()=>state.groupData||{groups:[],members:[],excluded:[],version:'[]'};const gm=key=>gd().members.find(m=>m.key===key)||{groupId:'',invite:''};const groupOf=g=>gd().groups.find(x=>x.id===gm(g.key).groupId);const gpName=g=>groupOf(g)?.name||'';let groupCat='',focusGroup='',groupEditId=null,pairName='',pairSelected=new Set();const groupSelected=new Set();
 function groupSave(action,p,after){if(isDemo){toast('同桌群組功能僅在已登入的正式後台儲存。',true);return}save('saveGroupData',{action,version:gd().version,...p},after)}
 function shownGroupGuests(){const s=$('groupSide').value,q=normName($('groupSearch').value);return state.guests.filter(g=>(focusGroup?gm(g.key).groupId===focusGroup:(!groupCat||g.category===groupCat))&&(!s||s===g.side)&&(!q||normName(g.name+' '+g.category+' '+gpName(g)+' '+g.note).includes(q)))}
-function renderGroups(){const s=$('groupSide').value,q=normName($('groupSearch').value),allGuests=state.guests.filter(g=>!s||g.side===s),cats=[...new Set([...state.categories,...allGuests.map(g=>g.category).filter(Boolean)])];$('groupCategories').innerHTML=['',...cats].map(c=>`<button data-gcat="${esc(c)}" class="${c===groupCat&&!focusGroup?'active':''}">${esc(c||'全部分類')} (${allGuests.filter(g=>!c||g.category===c).length})</button>`).join('');const groups=gd().groups.filter(x=>(!s||!x.side||s===x.side)&&(!groupCat||!x.category||x.category===groupCat||allGuests.some(g=>g.category===groupCat&&gm(g.key).groupId===x.id))&&(!q||normName(x.name).includes(q)||allGuests.some(g=>gm(g.key).groupId===x.id&&normName(g.name).includes(q))));$('groupCards').innerHTML=groups.length?groups.map(x=>{const a=state.guests.filter(g=>gm(g.key).groupId===x.id),n=a.filter(attending).reduce((sum,g)=>sum+g.people,0);return `<div class="groupUnit"><button class="group-card ${focusGroup===x.id?'active':''}" data-group="${esc(x.id)}"><strong>${esc(x.name)}</strong><small>${esc([x.type,x.side,x.category].filter(Boolean).join(' · '))}</small><small>${a.length} 筆回覆 · ${n} 人出席</small><small>${x.invite?'邀請：'+esc(inviteLabel(x.invite)):'未指定來源邀請'}</small><small>桌次：${esc([...new Set(a.filter(g=>g.table).map(g=>'第 '+g.table+' 桌'))].join('、')||'尚未安排')}</small></button><div class="groupBtns"><button class="renameGroup" data-rename="${esc(x.id)}" aria-label="重新命名 ${esc(x.name)}">重新命名</button><button class="delGroup" data-delete-group="${esc(x.id)}" aria-label="刪除 ${esc(x.name)}">刪除</button></div></div>`}).join(''):'<div class="group-empty">這個分類尚未建立細分同桌群組，點「新增同桌群組」即可。</div>';const scoped=allGuests.filter(g=>!groupCat||g.category===groupCat),un=scoped.filter(g=>!gm(g.key).groupId).length;$('groupLegend').innerHTML=esc((groupCat||'全部分類')+'：'+scoped.length+' 筆回覆，'+un+' 筆未指定同桌群組；原分類依然有效。')+(!gd().initialized&&!isDemo?' <button class="mini" data-setupgroup="1">初始化同桌群組資料</button>':'');const active=gd().groups.find(x=>x.id===focusGroup);$('groupPeopleTitle').textContent=active?active.name+' · 同桌群組成員':(groupCat||'全部分類')+' · 賓客';const gs=shownGroupGuests();$('groupPeople').innerHTML=(active?`<div class="group-action"><button data-editgroup="${esc(active.id)}">編輯同桌群組</button><button data-groupadd="${esc(active.id)}">加入更多賓客</button></div>`:'')+(gs.length?gs.map(g=>`<div class="group-person"><input type="checkbox" data-gcheck="${esc(g.key)}" aria-label="選取 ${esc(g.name)}" ${groupSelected.has(g.key)?'checked':''} ${g.duplicate?'disabled':''}><div><strong>${esc(g.name)}</strong><small>${esc(g.side)} / ${esc(g.category)} · ${attending(g)?g.people+' 人出席':esc(g.attendance)} · ${g.table?'第 '+esc(g.table)+' 桌':'未排桌'}</small><small>${gpName(g)?'<span class="group-chip">'+esc(gpName(g))+'</span>':'未指定同桌群組'}</small></div><button class="mini" data-open="${esc(g.key)}">查看</button></div>`).join(''):'<div class="empty">沒有符合的賓客。</div>');const target=$('groupTarget').value||focusGroup,table=$('groupTable').value;$('groupTarget').innerHTML=opt('','選擇同桌群組',target)+gd().groups.map(x=>opt(x.id,[x.name,x.side,x.category].filter(Boolean).join(' · '),target)).join('');$('groupTable').innerHTML=opt('','選擇一般桌',table)+state.tables.filter(t=>venueVisible(t.number)&&t.type&&t.type!=='主桌'&&t.type!=='預留').map(t=>opt(t.number,t.number+' 桌 · 餘 '+t.remaining+' 位',table)).join('');renderGroupCount();}
-function renderGroupCount(){const gs=shownGroupGuests().filter(g=>!g.duplicate);$('groupSelectAll').checked=gs.length>0&&gs.every(g=>groupSelected.has(g.key));$('groupSelectAll').indeterminate=gs.some(g=>groupSelected.has(g.key))&&!$('groupSelectAll').checked;$('groupCheckedCount').textContent='選取 '+groupSelected.size+' 筆';$('groupAssign').disabled=!groupSelected.size;$('groupUnassign').disabled=!groupSelected.size;$('groupSeat').disabled=!groupSelected.size;}
+function renderGroups(){const s=$('groupSide').value,q=normName($('groupSearch').value),allGuests=state.guests.filter(g=>!s||g.side===s),cats=[...new Set([...state.categories,...allGuests.map(g=>g.category).filter(Boolean)])];$('groupCategories').innerHTML=['',...cats].map(c=>`<button data-gcat="${esc(c)}" class="${c===groupCat&&!focusGroup?'active':''}">${esc(c||'全部分類')} (${allGuests.filter(g=>!c||g.category===c).length})</button>`).join('');const groups=gd().groups.filter(x=>(!s||!x.side||s===x.side)&&(!groupCat||!x.category||x.category===groupCat||allGuests.some(g=>g.category===groupCat&&gm(g.key).groupId===x.id))&&(!q||normName(x.name).includes(q)||allGuests.some(g=>gm(g.key).groupId===x.id&&normName(g.name).includes(q))));$('groupCards').innerHTML=groups.length?groups.map(x=>{const a=state.guests.filter(g=>gm(g.key).groupId===x.id),n=a.filter(attending).reduce((sum,g)=>sum+g.people,0);return `<div class="groupUnit"><button class="group-card ${focusGroup===x.id?'active':''}" data-group="${esc(x.id)}"><strong>${esc(x.name)}</strong><small>${esc([x.type,x.side,x.category].filter(Boolean).join(' · '))}</small><small>${a.length} 筆回覆 · ${n} 人出席</small><small>${x.invite?'邀請：'+esc(inviteLabel(x.invite)):'未指定來源邀請'}</small><small>桌次：${esc([...new Set(a.filter(g=>g.table).map(g=>'第 '+g.table+' 桌'))].join('、')||'尚未安排')}</small></button><div class="groupBtns"><button class="renameGroup" data-rename="${esc(x.id)}" aria-label="重新命名 ${esc(x.name)}">重新命名</button><button class="delGroup" data-delete-group="${esc(x.id)}" aria-label="刪除 ${esc(x.name)}">刪除</button></div></div>`}).join(''):'<div class="group-empty">這個分類尚未建立細分同桌群組，點「新增同桌群組」即可。</div>';const scoped=allGuests.filter(g=>!groupCat||g.category===groupCat),un=scoped.filter(g=>!gm(g.key).groupId).length;$('groupLegend').innerHTML=esc((groupCat||'全部分類')+'：'+scoped.length+' 筆回覆，'+un+' 筆未指定同桌群組；原分類依然有效。')+(!gd().initialized&&!isDemo?' <button class="mini" data-setupgroup="1">初始化同桌群組資料</button>':'');const active=gd().groups.find(x=>x.id===focusGroup);$('groupPeopleTitle').textContent=active?active.name+' · 同桌群組成員':(groupCat||'全部分類')+' · 賓客';const gs=shownGroupGuests();$('groupPeople').innerHTML=(gs.length?gs.map(g=>`<div class="group-person"><input type="checkbox" data-gcheck="${esc(g.key)}" aria-label="選取 ${esc(g.name)}" ${groupSelected.has(g.key)?'checked':''} ${g.duplicate?'disabled':''}><div><strong>${esc(g.name)}</strong><small>${esc(g.side)} / ${esc(g.category)} · ${attending(g)?g.people+' 人出席':esc(g.attendance)} · ${g.table?'第 '+esc(g.table)+' 桌':'未排桌'}</small><small>${gpName(g)?'<span class="group-chip">'+esc(gpName(g))+'</span>':'未指定同桌群組'}</small></div><button class="mini" data-open="${esc(g.key)}">查看</button></div>`).join(''):'<div class="empty">沒有符合的賓客。</div>');const target=$('groupTarget').value||focusGroup,table=$('groupTable').value;$('groupTarget').innerHTML=opt('','選擇同桌群組',target)+gd().groups.map(x=>opt(x.id,[x.name,x.side,x.category].filter(Boolean).join(' · '),target)).join('');$('groupTable').innerHTML=opt('','選擇一般桌',table)+state.tables.filter(t=>venueVisible(t.number)&&t.type&&t.type!=='主桌'&&t.type!=='預留').map(t=>opt(t.number,t.number+' 桌 · 餘 '+t.remaining+' 位',table)).join('');memberPanel();}
+function renderGroupCount(){const gs=shownGroupGuests().filter(g=>!g.duplicate);$('groupSelectAll').checked=gs.length>0&&gs.every(g=>groupSelected.has(g.key));$('groupSelectAll').indeterminate=gs.some(g=>groupSelected.has(g.key))&&!$('groupSelectAll').checked;$('groupCheckedCount').textContent='選取 '+groupSelected.size+' 筆';$('groupAssign').disabled=!groupSelected.size;$('groupUnassign').disabled=!groupSelected.size;$('groupSeat').disabled=!groupSelected.size;updatePicked();}
 function openGroupEditor(id='',invite=''){groupEditId=id;const x=gd().groups.find(g=>g.id===id)||{id:'',name:invite,type:'其他',side:$('groupSide').value==='待確認'?'':$('groupSide').value,category:groupCat,invite};$('groupEditor').hidden=false;$('groupEditor').innerHTML=`<div class="group-title"><h2>${id?'編輯同桌群組':'新增同桌群組'}</h2><button id="groupCancel" class="mini">關閉</button></div><form id="groupForm"><div class="field"><label class="label" for="gName">同桌群組名稱</label><input id="gName" maxlength="100" required value="${esc(x.name)}" placeholder="例如：大伯一家、憲達"></div><div class="formgrid"><div class="field"><label class="label" for="gType">同桌群組類型</label><select id="gType">${['家庭','公司','團體','其他'].map(v=>opt(v,v,x.type)).join('')}</select></div><div class="field"><label class="label" for="gSide">所屬方（選填）</label><select id="gSide">${opt('','不指定',x.side)+state.sides.map(v=>opt(v,v,x.side)).join('')}</select></div><div class="field"><label class="label" for="gCat">內部分類（選填）</label><select id="gCat">${opt('','不指定',x.category)+state.categories.map(v=>opt(v,v,x.category)).join('')}</select></div><div class="field"><label class="label" for="gInvite">對應邀請名稱（選填）</label><select id="gInvite">${opt('','不連結邀請',x.invite)+state.invites.map(v=>opt(v,inviteLabel(v),x.invite)).join('')}</select></div></div><p class="sub">同桌群組的類型及分類是管理資訊，不會覆蓋任何成員的原分類。連結公司／家庭邀請可統計多筆回覆。</p><button class="primary" type="submit">儲存同桌群組</button></form>`;$('groupCancel').onclick=()=>{$('groupEditor').hidden=true;groupEditId=null};$('groupForm').onsubmit=e=>{e.preventDefault();groupSave('group',{id,name:$('gName').value,type:$('gType').value,side:$('gSide').value,category:$('gCat').value,invite:$('gInvite').value},()=>{$('groupEditor').hidden=true;groupEditId=null;focusGroup='';groupCat='';$('groupSearch').value='';$('groupSide').value='';})};if(innerWidth<900)$('groupEditor').scrollIntoView({behavior:'smooth'});}
 function matchName(g){const m=gm(g.key);if(m.invite==='__NONE__')return '';if(m.invite)return m.invite;if(g.manual.invite)return g.manual.invite;const grp=groupOf(g);if(grp?.invite)return grp.invite;if(state.invites.some(n=>normName(n)===normName(g.name)||normName(inviteLabel(n))===normName(g.name)))return state.invites.find(n=>normName(n)===normName(g.name)||normName(inviteLabel(n))===normName(g.name));return g.matched&&!/衝突|覆核/.test(g.method+' '+g.review)?g.matched:''}
 function twoScore(name,g){const a=normName(name),b=normName(g.name);if(!a||!b)return 0;if(a===b)return 100;if(g.candidates&&String(g.candidates).includes(name))return 80;if(g.matched&&normName(g.matched)===a)return 75;if(/^[一-龯]{2,}$/.test(a)){const count=[...new Set(a)].filter(c=>b.includes(c)).length;if(count>=2)return 50+count}if(a.length>=2&&b.includes(a))return 50;return 0}
@@ -257,7 +318,7 @@ $('groupAssign').onclick=()=>{const target=$('groupTarget').value,keys=[...group
 $('groupUnassign').onclick=()=>{const keys=[...groupSelected];if(keys.length&&confirm('確定移除所選 '+keys.length+' 筆的同桌群組？原分類不變。'))groupSave('assign',{groupId:'',keys},()=>groupSelected.clear())};
 $('groupSeat').onclick=()=>{const t=$('groupTable').value;if(!t){toast('請選擇一般桌。',true);return}const gs=state.guests.filter(g=>groupSelected.has(g.key)&&attending(g)&&g.regularSeats>0&&!g.duplicate),items=gs.map(g=>({key:g.key,version:g.version}));if(!items.length){toast('沒有可安排的一般桌出席賓客。',true);return}const skipped=groupSelected.size-items.length,msg='將 '+items.length+' 筆出席回覆安排到第 '+t+' 桌'+(skipped?'；略過 '+skipped+' 筆無一般桌席位的回覆':'')+'。若已在其他一般桌將換桌，主桌席位不變。確認？';if(confirm(msg))save('saveGroupSeats',{table:t,items},()=>groupSelected.clear())};
 document.addEventListener('change',e=>{const g=e.target.closest('[data-gcheck]'),p=e.target.closest('[data-pcheck]');if(g){g.checked?groupSelected.add(g.dataset.gcheck):groupSelected.delete(g.dataset.gcheck);renderGroupCount()}if(p){p.checked?pairSelected.add(p.dataset.pcheck):pairSelected.delete(p.dataset.pcheck);renderPairCount()}});
-document.addEventListener('click',e=>{const g=e.target.closest('[data-gcat],[data-group],[data-editgroup],[data-groupadd],[data-pair],[data-unpair],[data-exclude],[data-restore],[data-setupgroup]');if(!g||!state)return;if(g.dataset.gcat!==undefined){groupCat=g.dataset.gcat;focusGroup='';groupSelected.clear();renderGroups()}else if(g.dataset.group!==undefined){focusGroup=g.dataset.group;groupSelected.clear();renderGroups();$('groupTarget').value=focusGroup}else if(g.dataset.editgroup!==undefined){openGroupEditor(g.dataset.editgroup)}else if(g.dataset.groupadd!==undefined){const id=g.dataset.groupadd;focusGroup='';groupSelected.clear();$('groupSearch').value='';renderGroups();$('groupTarget').value=id;toast('勾選要加入同桌群組的賓客，再按加入同桌群組。')}else if(g.dataset.pair!==undefined){pairName=g.dataset.pair;pairSelected.clear();renderPair();$('pairPanel').scrollIntoView({behavior:'smooth',block:'start'})}else if(g.dataset.unpair!==undefined){if(confirm('解除此筆邀請回覆配對？不會刪除表單或變更分類。'))groupSave('unlink',{keys:[g.dataset.unpair]})}else if(g.dataset.exclude!==undefined){if(confirm('將「'+g.dataset.exclude+'」排除於回覆追蹤？原邀請名單會保留，日後可以恢復。'))groupSave('exclude',{invite:g.dataset.exclude},()=>{if(pairName===g.dataset.exclude)pairName=''})}else if(g.dataset.restore!==undefined){groupSave('restore',{invite:g.dataset.restore})}else if(g.dataset.setupgroup!==undefined){groupSave('setup',{})}});
+document.addEventListener('click',e=>{const g=e.target.closest('[data-gcat],[data-group],[data-editgroup],[data-groupadd],[data-pair],[data-unpair],[data-exclude],[data-restore],[data-setupgroup]');if(!g||!state)return;if(g.dataset.gcat!==undefined){groupCat=g.dataset.gcat;focusGroup='';groupSelected.clear();renderGroups()}else if(g.dataset.group!==undefined){focusGroup=g.dataset.group;groupSelected.clear();$('groupSearch').value='';$('groupSide').value='';renderGroups();$('groupTarget').value=focusGroup;$('memberPanel').scrollIntoView({block:innerWidth<1080?'start':'nearest'})}else if(g.dataset.editgroup!==undefined){openGroupEditor(g.dataset.editgroup)}else if(g.dataset.groupadd!==undefined){const id=g.dataset.groupadd;focusGroup='';groupSelected.clear();$('groupSearch').value='';renderGroups();$('groupTarget').value=id;toast('勾選要加入同桌群組的賓客，再按加入同桌群組。')}else if(g.dataset.pair!==undefined){pairName=g.dataset.pair;pairSelected.clear();renderPair();$('pairPanel').scrollIntoView({behavior:'smooth',block:'start'})}else if(g.dataset.unpair!==undefined){if(confirm('解除此筆邀請回覆配對？不會刪除表單或變更分類。'))groupSave('unlink',{keys:[g.dataset.unpair]})}else if(g.dataset.exclude!==undefined){if(confirm('將「'+g.dataset.exclude+'」排除於回覆追蹤？原邀請名單會保留，日後可以恢復。'))groupSave('exclude',{invite:g.dataset.exclude},()=>{if(pairName===g.dataset.exclude)pairName=''})}else if(g.dataset.restore!==undefined){groupSave('restore',{invite:g.dataset.restore})}else if(g.dataset.setupgroup!==undefined){groupSave('setup',{})}});
 
 // Local preview uses fictional data, never sends anything to a real spreadsheet.
 
@@ -467,19 +528,137 @@ $('renameForm').onsubmit=async e=>{
  else err.textContent='未能確認改名，請重新整理後核對群組名稱。'
  }finally{$('renameSave').disabled=$('renameCancel').disabled=false;$('renameInput').readOnly=false}
 }
+const membersOfGroup=()=>state.guests.filter(g=>gm(g.key).groupId===focusGroup)
+const groupFocus=()=>gd().groups.find(x=>x.id===focusGroup)
+const selectedMembers=()=>shownGroupGuests().filter(g=>!g.duplicate&&groupSelected.has(g.key))
+const attendanceCount=gs=>gs.reduce((n,g)=>n+(attending(g)?Number(g.people):0),0)
+function memberPanel(){
+ const x=groupFocus(),gs=x?membersOfGroup():shownGroupGuests()
+ $('memberPanel').classList.toggle('hasGroup',!!x)
+ $('wholeActions').hidden=$('moreToggle').hidden=$('groupAllPeople').hidden=!x
+ $('moreMenu').hidden=true;$('moreToggle').setAttribute('aria-expanded','false')
+ if(x)$('groupPeopleTitle').textContent=x.name
+ const tables=[...new Set(gs.filter(attending).filter(g=>g.table).map(g=>g.table))]
+ const left=gs.filter(g=>attending(g)&&!g.table).reduce((n,g)=>n+g.regularSeats,0)
+ const main=gs.filter(attending).reduce((n,g)=>n+g.mainSeats,0)
+ $('memberSummary').textContent=gs.length+' 戶 · '+attendanceCount(gs)+' 人出席'+(x?((main?' · 主桌 '+main+' 人':'')+(tables.length?' · 第 '+tables.join('、')+' 桌':'')+(left?' · '+left+' 人待排桌':'')+(gs.length!==shownGroupGuests().length?' · 目前篩選顯示 '+shownGroupGuests().length+' 戶':'')):' · 勾選後可分組或排桌')
+ $('seatWhole').disabled=!gs.some(g=>attending(g)&&g.regularSeats>0)
+ $('groupSelectAll').disabled=!shownGroupGuests().some(g=>!g.duplicate)
+ renderGroupCount()
+}
+function updatePicked(){
+ const gs=selectedMembers()
+ $('memberActions').hidden=$('groupClear').hidden=!gs.length
+ $('groupCheckedCount').textContent=gs.length?'已選 '+gs.length+' 戶 · '+attendanceCount(gs)+' 人出席':'共 '+shownGroupGuests().length+' 戶'
+ $('groupAssign').textContent=focusGroup?'移至其他群組':'加入同桌群組'
+ $('groupUnassign').hidden=!gs.some(g=>groupOf(g))
+ $('groupSeat').disabled=!gs.some(g=>attending(g)&&g.regularSeats>0)
+}
+$('moreToggle').onclick=()=>{$('moreMenu').hidden=!$('moreMenu').hidden;$('moreToggle').setAttribute('aria-expanded',String(!$('moreMenu').hidden))}
+function groupOption(sel){
+ const card=[...$('groupCards').querySelectorAll('[data-group]')].find(e=>e.dataset.group===focusGroup)
+ if(!card){if(!groupFocus()||(!$('groupSearch').value&&!$('groupSide').value&&!groupCat))return;$('groupSearch').value='';$('groupSide').value='';groupCat='';renderGroups();return groupOption(sel)}
+ $('moreMenu').hidden=true;$('moreToggle').setAttribute('aria-expanded','false')
+ card.parentElement.querySelector(sel).click()
+}
+$('changeName').onclick=()=>groupOption('[data-rename]')
+$('dropGroup').onclick=()=>groupOption('[data-delete-group]')
+$('settingsGroup').onclick=()=>{openGroupEditor(focusGroup);$('groupEditor').scrollIntoView({block:'center'})}
+$('groupAllPeople').onclick=()=>{groupCat=focusGroup='';groupSelected.clear();$('groupSide').value=$('groupSearch').value='';renderGroups();$('groupSection').scrollIntoView({block:'start'})}
+let moveAction
+$('moveCancel').onclick=()=>$('moveDialog').close()
+$('moveDialog').oncancel=e=>{if(busy)e.preventDefault()}
+$('moveSave').onclick=async()=>{
+ if(!moveAction||busy||$('moveSave').hidden)return
+ const args=moveAction()
+ if(!args)return
+ $('moveSave').disabled=$('moveCancel').disabled=true;$('moveError').textContent='正在儲存…'
+ try{
+ const ok=await save(args[0],args[1],()=>{groupSelected.clear();$('groupSearch').value='';$('groupSide').value='';if(args[2]){focusGroup=args[2];groupCat=''}})
+ if(ok)$('moveDialog').close()
+ else $('moveError').textContent='未能確認變更，請重新整理後核對。'
+ }finally{$('moveSave').disabled=$('moveCancel').disabled=false}
+}
+function memberTask(mode){
+ if(busy)return
+ const whole=mode==='whole',gs=whole?membersOfGroup():selectedMembers(),x=groupFocus()
+ const fields=$('moveFields'),hint=$('moveHint'),err=$('moveError'),go=$('moveSave')
+ err.textContent='';fields.replaceChildren();go.hidden=false;moveAction=null
+ $('moveTitle').textContent=({whole:'安排整組入座',seat:'安排桌次',add:'加入賓客',move:'選擇同桌群組',out:'移出群組'})[mode]
+ $('movePeople').textContent=(whole?x.name+' · ':'')+gs.length+' 戶 · '+attendanceCount(gs)+' 人出席'
+ const assign=(keys,id)=>['saveGroupData',{action:'assign',keys,groupId:id,version:gd().version},id]
+ if(mode==='add'){
+ const others=state.guests.filter(g=>!g.duplicate&&gm(g.key).groupId!==x.id)
+ fields.innerHTML='<input id="findMembers" placeholder="搜尋賓客姓名或群組" aria-label="搜尋賓客姓名或群組"><div id="candidateList">'+others.map((g,i)=>'<label><input type="checkbox" value="'+i+'"><span>'+esc(g.name)+' · '+esc(gpName(g)||'未分組')+'</span></label>').join('')+'</div>'
+ const keys=()=>[...fields.querySelectorAll('input:checked')].map(b=>others[+b.value].key)
+ const refresh=()=>{$('movePeople').textContent='加入「'+x.name+'」 · 已選 '+keys().length+' 戶'}
+ $('candidateList').onchange=refresh;refresh()
+ $('findMembers').oninput=e=>{for(const row of fields.querySelectorAll('label'))row.style.display=normName(row.textContent).includes(normName(e.target.value))?'flex':'none'}
+ hint.textContent=others.length?'已有群組的賓客會移至這一組，原分類和桌次保留。':'沒有可加入的賓客。'
+ go.textContent='確認加入';go.hidden=!others.length
+ moveAction=()=>{if(keys().length)return assign(keys(),x.id);err.textContent='請先勾選賓客。'}
+ }else if(mode==='out'){
+ const members=gs.filter(groupOf)
+ $('movePeople').textContent=members.map(g=>g.name).join('、')
+ hint.textContent='這 '+members.length+' 戶會回到未分組，保留分類和桌次。群組本身不會被刪除。'
+ go.textContent='確認移出';moveAction=()=>assign(members.map(g=>g.key),'')
+ }else if(mode==='move'){
+ const groups=gd().groups.filter(v=>v.id!==focusGroup)
+ fields.innerHTML='<select id="toGroup" aria-label="目標群組">'+opt('','請選擇群組','')+groups.map(v=>opt(v.id,v.name,'')).join('')+'</select>'
+ hint.textContent=groups.length?'每戶只會屬於一組，移動不會改變分類和桌次。':'請先新增另一個同桌群組。'
+ go.textContent='確認移動';go.hidden=!groups.length
+ moveAction=()=>{if($('toGroup').value)return assign(gs.map(g=>g.key),$('toGroup').value);err.textContent='請先選擇群組。'}
+ }else{
+ const eligible=gs.filter(g=>attending(g)&&g.regularSeats>0),sum=arr=>arr.reduce((n,g)=>n+g.regularSeats,0),need=sum(eligible)
+ const options=state.tables.filter(t=>venueVisible(t.number)&&t.type&&!['主桌','預留'].includes(t.type)).map(t=>({t,after:t.remaining+sum(eligible.filter(g=>Number(g.table)===t.number))-need})).filter(v=>v.after>=0)
+ fields.innerHTML='<select id="destSeat" aria-label="選擇桌次">'+opt('','選擇一般桌','')+options.map(({t,after})=>opt(t.number,'第 '+t.number+' 桌 · '+venueShort(t.type)+' · 目前餘 '+t.remaining+' 位 · '+(after?'排後餘 '+after+' 位':'剛好坐滿'),'')).join('')+'</select>'
+ hint.textContent='需 '+need+' 個一般桌位。只列出坐得下的桌次，已在該桌的人不重複計算。原有一般桌座位會移動，主桌席位不變。'
+ go.textContent='確認排桌'
+ if(!need||!options.length||eligible.some(g=>g.duplicate)){go.hidden=true;fields.replaceChildren();err.textContent=!need?'沒有需要安排的一般桌席位。':eligible.some(g=>g.duplicate)?'賓客資料重複，請先核對。':'單桌座位不足，請關閉後勾選部分成員，分批安排桌次。'}
+ moveAction=()=>{if($('destSeat')?.value)return ['saveGroupSeats',{table:Number($('destSeat').value),items:eligible.map(g=>({key:g.key,version:g.version}))}];err.textContent='請先選擇桌次。'}
+ }
+ $('moveDialog').showModal()
+}
+for(const [id,mode] of Object.entries({seatWhole:'whole',addMembers:'add',groupAssign:'move',groupUnassign:'out',groupSeat:'seat'}))$(id).onclick=()=>memberTask(mode)
+
+const tourOptions=['加入賓客','整組入座','分批排桌','群組設定']
+let topic=0,step=0
+function drawTour(){
+ const tap=s=>'<span class="tap">'+s+'</span>',row=(...a)=>'<div>'+a.join('')+'</div>',btn=s=>'<span>'+s+'</span>'
+ const card='<b>大學同學</b><br><small>3 戶 · 7 人出席 · 未排桌</small>'
+ const start=[desktop.matches?'在「賓客管理」開啟同桌群組。':'點底部的「同桌群組」。',desktop.matches?'<b>賓客管理</b>'+row(tap('管理同桌群組'),'搜尋姓名…'):row('賓客','邀請','桌次',tap('同桌群組'))]
+ const select=['點想管理的群組卡片。',row(tap('大學同學'),btn('高中同學'))+'<small>點選後會看到這一組的成員。</small>']
+ const confirm=['選桌後核對剩餘座位，再確認排桌。','<b>第 3 桌 · 目前餘 10 位</b>'+row('排後餘 3 位',tap('確認排桌'))]
+ const steps=[start,select,...[
+ [['在成員名單上方點「加入賓客」。',card+row(tap('＋ 加入賓客'),btn('安排整組入座'))],['搜尋姓名並勾選要加入的賓客。',row(tap('☑ 小晴'),'未分組')+row('☐ 小安','高中同學')],['確認群組名稱和戶數。若原本有群組，會改到新組。',row('大學同學 · 已選 1 戶')+row('取消',tap('確認加入'))]],
+ [['不用全選。按這裡會安排整組出席者的一般桌席位。',card+row(btn('＋ 加入賓客'),tap('安排整組入座'))],['只列出坐得下的桌次。原本就在該桌的人不會重複計算。',row(tap('第 3 桌 · 排後餘 3 位'))+row(btn('第 6 桌 · 剛好坐滿'))],confirm],
+ [['只勾選第一批想坐一起的賓客。',row(tap('☑ 小晴'),'3 人')+row('☐ 小安','2 人')+row('☐ 小雯','2 人')],['按「安排桌次」，不要按「安排整組入座」。',row('已選 1 戶 · 3 人出席')+row('移出群組',tap('安排桌次'))],['選擇桌號並確認，再勾選下一批。主桌席位不會變動。',row('第 3 桌 · 排後餘 7 位')+row('取消',tap('確認排桌'))]],
+ [['點成員名單右上角的「更多」。',row('<b>大學同學</b>',tap('⋯ 更多'))],['要改名就選「重新命名」。刪除群組會讓成員回到未分組。',row(tap('重新命名'),btn('編輯群組設定'),btn('刪除群組'))],['輸入新名稱再儲存，原本的成員和桌次都保留。',row(btn('大學同學 A 組'))+row('取消',tap('儲存名稱'))]]
+ ][topic]]
+ $('tourTabs').innerHTML=tourOptions.map((x,i)=>'<button data-topic="'+i+'" aria-pressed="'+(i===topic)+'">'+x+'</button>').join('')
+ $('tourText').textContent=steps[step][0];$('tourPicture').innerHTML=steps[step][1]
+ $('tourStep').textContent='步驟 '+(step+1)+' / '+steps.length
+ $('tourDots').innerHTML=steps.map((x,i)=>'<i class="dotStep '+(i===step?'current':'')+'"></i>').join('')
+ $('tourPrev').disabled=step===0;$('forward').textContent=step===steps.length-1?'再看一次':'下一步'
+ $('forward').onclick=()=>{step=(step+1)%steps.length;drawTour()}
+}
+$('tourPicture').onclick=e=>{if(e.target.closest('.tap'))$('forward').click()}
+$('tourTabs').onclick=e=>{if(e.target.dataset.topic!==undefined){topic=Number(e.target.dataset.topic);step=0;drawTour()}}
+$('tourPrev').onclick=()=>{step=Math.max(0,step-1);drawTour()}
+
 const showHelp=()=>{
  const tips={
  dashboard:'從總覽查看出席人數和待辦項目。確認出席的人數已包含小朋友，不必再加上兒童椅張數。',
  all:'待分類表示賓客關係需要確認。未分組是選填項目，可以留空。待排桌才是還需要安排一般座位的賓客。',
  pending:'先確認賓客屬於哪一方，再選朋友、親戚等分類。沒有同桌需求就不用分組。',
- groups:'同桌群組只幫你記住想坐在一起的人。完成分組後，還需要指定桌號。',
+ groups:'點選群組後按「安排整組入座」。要拆桌，勾選部分成員再按「安排桌次」。改名和刪除在「⋯ 更多」。',
  tables:'移動桌子只會改變場地位置。要讓賓客換桌，請選擇賓客再指定桌號。21 號是預留桌。',
  main:'同一戶可以只安排部分成員坐主桌，其餘成員安排在一般桌。每位主桌成員只登記一次。',
  invites:'先找還沒回覆的邀請。若賓客已填表但名字不同，請核對後手動配對。'
  }
  $('helpNow').textContent=tips[view]||tips.all
- $('helpSteps').textContent=desktop.matches?'在「賓客管理」勾選幾戶，按「加入同桌群組」，選現有群組或建立新群組。再用上方群組篩選，勾選要同桌的人，按「安排同桌」並確認桌號。':'在「同桌群組」頁選擇群組，勾選要一起入座的賓客，再選一般桌並確認安排。'
- $('howto').showModal()
+ $('helpSteps').textContent=desktop.matches?'在「賓客管理」勾選幾戶，按「加入同桌群組」，選現有群組或建立新群組。再用上方群組篩選，勾選要同桌的人，按「安排同桌」並確認桌號。':'在「同桌群組」頁選擇群組，勾選要一起入座的賓客，再按「安排桌次」，選一般桌並確認。'
+ topic=view==='tables'?1:0;step=0;drawTour();$('howto').showModal();$('howto').scrollTop=0
 }
 $('helpOpen').onclick=showHelp
 
