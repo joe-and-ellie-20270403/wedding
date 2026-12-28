@@ -60,7 +60,7 @@ body.individual #guestEditor{max-width:960px;margin:auto}
 .groupUnit{display:grid;grid-template-rows:1fr auto;min-width:0;gap:4px}.groupUnit .group-card{width:100%;min-width:0;overflow-wrap:anywhere;white-space:normal}.main .groupUnit .renameGroup{border:1px solid #d6c1af;color:#774c3a;background:#fffaf4;min-height:42px;font-size:16px;padding:6px}.main .groupUnit .renameGroup:hover{background:#f2e3d3}
 #renameDialog{width:min(450px,92vw);border:0;color:#513a30;background:#fffcf8;border-radius:20px;padding:24px;font:16px/1.65 system-ui}#renameDialog::backdrop{background:#38271f66}#renameDialog h2{margin:0 0 12px}#renameDialog input{font-size:18px;width:100%;padding:12px;margin-top:6px}#renameDialog footer{display:flex;justify-content:flex-end;gap:10px;margin-top:18px}#renameDialog button{min-height:44px}#renameError{color:#963a29}
 </style><style>.groupBtns{display:grid;grid-template-columns:3fr 2fr;gap:5px}.main .groupBtns button{padding:6px 2px;min-height:44px;font-size:15px}.delGroup,#deleteYes{color:#943932;border-color:#debcb3;background:#fff8f4}#deleteDialog{width:min(460px,92vw);padding:24px;border:0;border-radius:18px;color:#513a30;overflow-wrap:anywhere;font:17px/1.7 system-ui}#deleteDialog::backdrop{background:#34201060}#deleteDialog footer{display:flex;gap:14px;justify-content:end}#deleteDialog button{min-height:44px}</style></head>
-<body class="locked"><div id="gate"><img src="./apple-touch-icon.png" width="84"><h1>宥樵 & 宜穎</h1><p id="notice" role="status">正在讀取婚禮資料…</p><div id="methods" hidden><a href="https://script.google.com/macros/s/AKfycbzoNZUvXC-5g6kjuDCw1cRUogt4qrmhDFi0rf6BKjCW6cAtM5WbOMMrYPBRa5W-7TlgcQ/exec?login=1">使用 Google 帳號登入</a><form id="pairForm"><label for="pairCode">或輸入六位數配對碼</label><p><input required id="pairCode" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" autocomplete="one-time-code"> <button>配對</button></p></form></div><button id="retry" hidden>重新讀取</button></div><div class="app"><aside class="sidebar"><div class="brand">宥樵 &amp; 宜穎<small>JOE &amp; ELLIE · 2027.04.03</small></div><nav class="nav"><button data-view="dashboard" class="active">婚宴總覽</button><button hidden data-view="pending">待分類 <span id="navPending">–</span></button><button data-view="all">賓客管理</button><button hidden data-view="groups">同桌群組總覽</button><button data-view="tables">桌次配置</button><button data-view="main">主桌安排</button><button data-view="invites">邀請回覆追蹤</button></nav><div class="sidebar-foot" id="identity">連線中</div></aside><nav class="dock"><button data-view="dashboard" class="active"><svg viewBox="0 0 24 24"><path d="M3 10L12 3L21 10V21H15V14H9V21H3Z"/></svg>首頁</button><button data-view="all" class=""><svg viewBox="0 0 24 24"><path d="M16 21V18Q16 14 9 14T2 18V21M13 7A4 4 0 1 1 5 7A4 4 0 1 1 13 7M17 4Q23 7 17 10M18 14Q22 15 22 20"/></svg>賓客</button><button data-view="invites" class=""><svg viewBox="0 0 24 24"><path d="M2 5H22V19H2ZM2 6L12 13L22 6"/></svg>邀請</button><button data-view="tables" class=""><svg viewBox="0 0 24 24"><path d="M6 6H18V18H6ZM10 2H14M10 22H14M2 10V14M22 10V14"/></svg>桌次</button><button data-view="groups" class=""><svg viewBox="0 0 24 24"><path d="M3 3H10V10H3ZM14 3H21V10H14ZM3 14H10V21H3ZM14 14H21V21H14Z"/></svg>同桌群組</button></nav><main class="main"><div class="mast"><em>J&amp;E <span style="font:17px serif">婚禮管家</span></em> <small><button id="update">重新整理</button><button id="exit">登出</button></small><button id="helpOpen"><span aria-hidden="true">?</span>操作指南</button></div><button id="backList" hidden>← 返回賓客管理</button><div id="stamp"></div><style>
+<body class="locked"><div id="gate"><img src="./apple-touch-icon.png" width="84"><h1>宥樵 & 宜穎</h1><p id="notice" role="status">正在讀取婚禮資料…</p><div id="methods" hidden><a href="https://script.google.com/macros/s/AKfycbzoNZUvXC-5g6kjuDCw1cRUogt4qrmhDFi0rf6BKjCW6cAtM5WbOMMrYPBRa5W-7TlgcQ/exec?login=1">使用 Google 帳號登入</a><form id="pairForm"><label for="pairCode">或輸入六位數配對碼</label><p><input required id="pairCode" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" autocomplete="one-time-code"> <button>配對</button></p></form></div><button id="retry" hidden>重新讀取</button></div><div class="app"><aside class="sidebar"><div class="brand">宥樵 &amp; 宜穎<small>JOE &amp; ELLIE · 2027.04.03</small></div><nav class="nav"><button data-view="dashboard" class="active">婚宴總覽</button><button hidden data-view="pending">待分類 <span id="navPending">–</span></button><button data-view="all">賓客管理</button><button hidden data-view="groups">同桌群組總覽</button><button data-view="tables">桌次配置</button><button data-view="main">主桌安排</button><button data-view="invites">邀請回覆追蹤</button></nav><div class="sidebar-foot" id="identity">連線中</div></aside><nav class="dock"><button data-view="dashboard" class="active"><svg viewBox="0 0 24 24"><path d="M3 10L12 3L21 10V21H15V14H9V21H3Z"/></svg>首頁</button><button data-view="all" class=""><svg viewBox="0 0 24 24"><path d="M16 21V18Q16 14 9 14T2 18V21M13 7A4 4 0 1 1 5 7A4 4 0 1 1 13 7M17 4Q23 7 17 10M18 14Q22 15 22 20"/></svg>賓客</button><button data-view="invites" class=""><svg viewBox="0 0 24 24"><path d="M2 5H22V19H2ZM2 6L12 13L22 6"/></svg>邀請</button><button data-view="tables" class=""><svg viewBox="0 0 24 24"><path d="M6 6H18V18H6ZM10 2H14M10 22H14M2 10V14M22 10V14"/></svg>桌次</button><button data-view="groups" class=""><svg viewBox="0 0 24 24"><path d="M3 3H10V10H3ZM14 3H21V10H14ZM3 14H10V21H3ZM14 14H21V21H14Z"/></svg>同桌群組</button></nav><main class="main"><div class="mast"><em>J&amp;E <span style="font:17px serif">婚禮管家</span></em> <small><label class="typePick">字級 <select id="textSize"><option value="normal">標準</option><option value="large" selected>大</option><option value="xl">特大</option></select></label><button id="update">重新整理</button><button id="exit">登出</button></small><button id="helpOpen"><span aria-hidden="true">?</span>操作指南</button></div><button id="backList" hidden>← 返回賓客管理</button><div id="stamp"></div><style>
 @media(min-width:1080px){
 .sidebar .brand{font-size:23px;white-space:nowrap;letter-spacing:0}.sidebar .brand small{font-size:11px;letter-spacing:.04em}.app{max-width:2220px;grid-template-columns:clamp(206px,14vw,286px) minmax(0,1fr)}
 body{font-size:18px}.main :is(button,input,select,textarea),.sidebar .nav button{font-size:17px;min-height:46px}
@@ -156,7 +156,7 @@ body.organize:not(.individual) #guestSection,body.organize #groupSection,body.or
 <p><b>分類</b>記錄賓客跟誰有什麼關係，例如「宜穎方／朋友」。</p>
 <p><b>同桌群組</b>方便你們一起選人，例如「宜穎大學同學」。可以不填，也不會自動排桌。</p>
 <p><b>桌次</b>才是實際座位。例如「大學同學」6 人和「閨蜜團」4 人，可以一起安排在第 3 桌。</p></details>
-<details><summary>怎麼把幾戶朋友安排在一起？</summary><p id="helpSteps"></p><p>只排一次的話，可以跳過分組，直接勾選賓客安排同桌。</p></details>
+<details><summary>電腦版怎麼調整字級？</summary><p>在頁面上方選「字級」，可切換標準、大或特大。每個瀏覽器會各自記住設定，手機維持原本大小。</p></details><details><summary>怎麼把幾戶朋友安排在一起？</summary><p id="helpSteps"></p><p>只排一次的話，可以跳過分組，直接勾選賓客安排同桌。</p></details>
 <details><summary>怎麼加入賓客、移組或移出？</summary><p>點群組卡片 →「＋ 加入賓客」→ 搜尋姓名並勾選 →「確認加入」。已在其他群組的賓客會移到這一組。</p><p>要移動部分成員，先勾選姓名，再按「移至其他群組」或「移出群組」。移出只會讓該戶回到未分組。</p></details>
 <details><summary>整組入座和分批排桌怎麼選？</summary><p>點群組卡片後，按「安排整組入座」會包含整組出席者，不受搜尋或勾選限制。選一般桌，確認排入後的剩餘座位，再按「確認排桌」。</p><p>若整組坐不下，先關閉視窗，勾選第一批成員 →「安排桌次」→ 選桌 →「確認排桌」，再安排下一批。已排桌的人會換桌，主桌席位不動。</p></details>
 <details><summary>刪除群組會刪掉賓客嗎？</summary><p>不會。成員回到未分組，原有桌次和配對都保留。若只是要拆組，請新增群組後把部分成員移過去。</p></details><details><summary>如何改名或把一組拆成兩組？</summary><p>電腦版從「賓客管理」進入「管理同桌群組」，手機直接點「同桌群組」。點群組卡片，在成員區按「⋯ 更多」即可改名、編輯設定或刪除。</p><p>想細分時，先新增另一組，再從原群組勾選要移動的賓客，按「移至其他群組」，選新群組後按「確認移動」。原本桌次會保留。</p></details><details><summary>換組或移出群組，原本的座位會變嗎？</summary><p>不會。每戶只能屬於一個同桌群組，換組或移出只會改變群組。要換桌，請另外選擇新桌號並確認。</p></details>
@@ -662,6 +662,11 @@ const showHelp=()=>{
 }
 $('helpOpen').onclick=showHelp
 
+
+const sizePicker=document.getElementById('textSize')
+try{const saved=localStorage.getItem('je.textSize');if(['normal','large','xl'].includes(saved))sizePicker.value=saved}catch{}
+document.documentElement.dataset.size=sizePicker.value
+sizePicker.onchange=()=>{document.documentElement.dataset.size=sizePicker.value;try{localStorage.setItem('je.textSize',sizePicker.value)}catch{}}
 const days=Math.ceil((Date.parse('2027-04-03T00:00:00+08:00')-Date.now())/86400000)
 $('days').innerHTML=days>0?'距婚禮還有<b>'+days+'</b>天':days===0?'今天是婚禮日':'婚禮紀念日'
 $('metrics').onclick=e=>{let i=[...$('metrics').children].indexOf(e.target.closest('.metric'));if(i>=0)switchView(['all','all','pending','tables'][i])}
@@ -676,4 +681,25 @@ if(ticket)history.replaceState(null,'',location.pathname)
 start(ticket?{action:'exchange',ticket}:null)
 setInterval(()=>{if(!document.hidden&&!busy&&state&&view==='dashboard'&&$('gate').hidden)load()},60000)
 if('serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js',{scope:'./'}).catch(()=>{})
-</script></body></html>
+</script><style>
+.typePick{display:none}
+@media(min-width:1080px){
+:root{--txt:clamp(20px,1.08vw,29px)}
+:root[data-size=normal]{--txt:18px}
+:root[data-size=xl]{--txt:clamp(22px,1.28vw,34px)}
+body .app{width:100%;max-width:none;grid-template-columns:clamp(212px,14vw,370px) minmax(0,1fr)}
+body,.app,.app .panel,.app #organizer,.app #memberPanel,.app .summary-row,#howto{font-size:var(--txt)}
+.app .mast small{margin-left:auto;gap:10px;flex-wrap:wrap}
+.typePick{display:flex;align-items:center;gap:8px;white-space:nowrap}
+#textSize{width:auto}
+.app .main :is(button:not([data-table]),input,textarea,select),.app .sidebar .nav button,.app .mast #helpOpen,.app #organizer :is(button,input,select),.app #memberPanel :is(button,select),.app .mast em span{font-size:calc(var(--txt)*.94)!important}
+.app .main :is(.sub,small,.label,.tag,.summary-row,.tip),.app .sidebar-foot,.app #organizer :is(.tip,small),.app #memberPanel small,#dashboard .panel small,#howto p{font-size:calc(var(--txt)*.85)!important}
+.app .sidebar-foot{overflow-wrap:anywhere}
+.app .main .panel h2,.app #organizer h2,#howto h2{font-size:calc(var(--txt)*1.28)}
+.app .main h1,.app .metric strong,.app .mast em,.app #hero em{font-size:calc(var(--txt)*1.65)}
+.app #dashboard .panel{min-width:0;overflow-wrap:anywhere;padding:1.15em}
+.app #dashboard .summaryline{font-size:var(--txt)!important}
+.app .main [data-table] small,.app .main .tablecard small{font-size:15px!important}
+}
+@media(min-width:2180px){#dashboard.dashboard-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:22px}}
+</style></body></html>
